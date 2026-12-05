@@ -1,3 +1,5 @@
+import { ArticleMarkdown } from '../components/ArticleMarkdown';
+import { ARTICLE_TOOLS_MARKER } from '../lib/articleTools';
 import { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeftIcon } from 'lucide-react';
@@ -54,6 +56,7 @@ export function JournalPost() {
 
   if (!post) return <NotFound />;
 
+  const markdownBody = Array.isArray(post.body) ? post.body.join('\n\n') : String(post.body || '');
   const related = postsList.filter((item) => item.slug !== post.slug).slice(0, 3);
 
   return (
@@ -81,7 +84,7 @@ export function JournalPost() {
           </Reveal>
 
           <Reveal className="mt-10">
-            <ReactMarkdown
+            {markdownBody.includes(ARTICLE_TOOLS_MARKER) ? <ArticleMarkdown body={markdownBody} /> : <ReactMarkdown
               components={{
                 h2: ({ children }) => (
                   <h2 className="mt-8 mb-3 font-display text-[1.4rem] font-bold leading-snug text-ink sm:text-[1.65rem]">
@@ -152,7 +155,7 @@ export function JournalPost() {
                   const extraCount = match.length - 2;
                   return '\n\n' + '&nbsp;\n\n'.repeat(extraCount);
                 })}
-            </ReactMarkdown>
+            </ReactMarkdown>}
           </Reveal>
         </Container>
       </Section>
