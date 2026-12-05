@@ -1,0 +1,23 @@
+.article-markdown { color:#3c4840; line-height:1.85; overflow-wrap:anywhere; min-width:0; }
+.article-markdown :is(h2,h3,h4) { color:#183b29; font-weight:700; line-height:1.4; scroll-margin-top:8rem; }
+.article-markdown h2 { margin:2rem 0 .8rem; font-size:1.65rem; }
+.article-markdown h3 { margin:1.5rem 0 .6rem; font-size:1.2rem; }
+.article-markdown p { margin:0 0 1.25rem; white-space:pre-line; }
+.article-markdown :is(ul,ol) { padding-left:1.5rem; margin-bottom:1.25rem; }
+.article-markdown ul { list-style:disc; } .article-markdown ol { list-style:decimal; }
+.article-markdown li { margin:.35rem 0; }
+.article-markdown a { font-weight:700; font-style:italic; color:#285c40; text-decoration:underline; text-underline-offset:3px; }
+.article-markdown nav a { font-weight:400; font-style:normal; } .article-markdown nav strong a { font-weight:700; }
+.article-markdown strong { font-weight:700; } .article-markdown em { font-style:italic; }
+.article-markdown blockquote { border-left:2px solid #b49a59; padding-left:1.5rem; margin:1.5rem 0; font-style:italic; }
+.article-markdown figure { margin:2rem 0; } .article-markdown img { max-width:100%; height:auto; max-height:550px; object-fit:cover; }
+.article-markdown figcaption { text-align:center; font-size:.8rem; font-style:italic; }
+.article-markdown .article-faq { background:white; border:1px solid #d7dfd9; border-radius:4px; margin:.6rem 0; padding:0 1.1rem; }
+.article-markdown summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; cursor:pointer; padding:1rem 0; list-style:none; }
+.article-markdown summary::-webkit-details-marker { display:none; }
+.article-markdown summary h3 { margin:0; font-size:1rem; }
+.article-markdown .faq-icon::before { content:'+'; font-size:1.4rem; } .article-markdown details[open] > summary .faq-icon::before { content:'−'; }
+.article-markdown :is(summary,a):focus-visible { outline:3px solid #9a7925; outline-offset:4px; }
+.article-markdown pre { overflow-x:auto; max-width:100%; }
+.article-preview { font-size:.9rem; }
+@media(max-width:480px) { .article-markdown h2 { font-size:1.35rem; } .article-markdown h3 { font-size:1.1rem; } }
