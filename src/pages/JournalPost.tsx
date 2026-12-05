@@ -14,13 +14,14 @@ import { Container, Section, SectionHeading } from '../components/ui/Section';
 import { NotFound } from './NotFound';
 import { BlogPost } from '../lib/types';
 
-export function JournalPost() {
+export function JournalPost({ previewPost }: { previewPost?: BlogPost } = {}) {
   const { slug } = useParams<{ slug: string; }>();
   const [post, setPost] = useState<BlogPost | undefined>(undefined);
   const [postsList, setPostsList] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (previewPost) { setPost(previewPost); setPostsList([]); setLoading(false); return; }
     if (!slug) return;
     setLoading(true);
     Promise.all([apiGetPostBySlug(slug), apiGetPosts()]).then(([foundPost, allPosts]) => {
@@ -30,7 +31,7 @@ export function JournalPost() {
     }).catch(() => {
       setLoading(false);
     });
-  }, [slug]);
+  }, [slug, previewPost]);
 
   useSeo({
     title: post ? post.title : 'Article not found',
@@ -79,7 +80,7 @@ export function JournalPost() {
             </Link>
 
             <p className="mt-8 border-b border-ink/10 pb-8 text-xs uppercase tracking-[0.16em] text-ink-muted">
-              Published on {formatDate(post.date)}
+              {previewPost ? `Private preview · ${post.status}` : `Published on ${formatDate(post.date)}`}
             </p>
           </Reveal>
 
