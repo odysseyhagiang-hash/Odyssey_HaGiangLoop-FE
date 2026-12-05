@@ -28,6 +28,8 @@ const topics = [
   { value: 'book-group-tour', label: 'Book Group Tour' },
   { value: 'book-car-tour', label: 'Book Car Tour' },
   { value: 'book-luxury-tour', label: 'Book Luxury Tour' },
+  { value: 'book-jeep-tour', label: 'Book Jeep Tour' },
+  { value: 'book-hagiang-caobang-tour', label: 'Book Ha Giang–Cao Bang Tour' },
   { value: 'get-a-motorbike', label: 'Get A Motorbike' },
   { value: 'book-a-room', label: 'Book a Room' },
   { value: 'book-bus', label: 'Book Bus' },
@@ -74,6 +76,9 @@ export function Contact() {
   });
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [status, setStatus] = useState<Status>('idle');
+  const [sendError, setSendError] = useState('');
+  const sendKey = useRef('');
+  const sending = useRef(false);
 
   /* Scroll form into view when arriving with a ?topic= param */
   useEffect(() => {
@@ -95,6 +100,7 @@ export function Contact() {
   };
 
   const handleSubmit = (event: React.FormEvent) => {
+    if (sending.current) { event.preventDefault(); return; }
     event.preventDefault();
     const nextErrors: Partial<Record<keyof FormState, string>> = {};
     // Name validation
@@ -168,6 +174,9 @@ export function Contact() {
     if (Object.keys(nextErrors).length > 0) return;
 
     setStatus('submitting');
+    sending.current = true;
+    setSendError('');
+    sendKey.current ||= crypto.randomUUID();
     apiSaveContact({
       name: form.name,
       email: form.email,
@@ -176,8 +185,7 @@ export function Contact() {
       guests: form.guests,
       topic: form.topic,
       message: form.message
-    }).then(() => setStatus('sent'));
-    window.setTimeout(() => setStatus('sent'), 1100);
+    }, sendKey.current).then(() => setStatus('sent')).catch(err => { setSendError(err.message || 'We could not confirm receipt. Please retry; your message is still here.'); setStatus('idle'); }).finally(() => { sending.current = false; });
   };
 
 
@@ -229,6 +237,7 @@ export function Contact() {
                         message: ''
                       });
                       setStatus('idle');
+                      sendKey.current = '';
                     }}
                   >
                     Write another message
@@ -236,6 +245,7 @@ export function Contact() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="mt-10 space-y-6">
+                  {sendError && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{sendError}</p>}
                   <div className="grid gap-6 sm:grid-cols-2">
                     <TextField
                       label="Your name"
