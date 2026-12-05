@@ -116,6 +116,10 @@ export interface GalleryItem {
 
 export interface BlogPost {
   _id?: string;
+  status?: 'draft' | 'scheduled' | 'published';
+  publishAt?: string | null;
+  updatedAt?: string;
+  clientRequestId?: string;
   slug: string;
   title: string;
   excerpt: string;
