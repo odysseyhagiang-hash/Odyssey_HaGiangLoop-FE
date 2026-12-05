@@ -2,7 +2,7 @@
 .article-markdown :is(h2,h3,h4) { color:#183b29; font-weight:700; line-height:1.4; scroll-margin-top:8rem; }
 .article-markdown h2 { margin:2rem 0 .8rem; font-size:1.65rem; }
 .article-markdown h3 { margin:1.5rem 0 .6rem; font-size:1.2rem; }
-.article-markdown p { margin:0 0 1.25rem; white-space:pre-line; }
+.article-markdown :is(p,.article-paragraph) { margin:0 0 1.25rem; white-space:pre-line; }
 .article-markdown :is(ul,ol) { padding-left:1.5rem; margin-bottom:1.25rem; }
 .article-markdown ul { list-style:disc; } .article-markdown ol { list-style:decimal; }
 .article-markdown li { margin:.35rem 0; }
@@ -10,7 +10,14 @@
 .article-markdown nav a { font-weight:400; font-style:normal; } .article-markdown nav strong a { font-weight:700; }
 .article-markdown strong { font-weight:700; } .article-markdown em { font-style:italic; }
 .article-markdown blockquote { border-left:2px solid #b49a59; padding-left:1.5rem; margin:1.5rem 0; font-style:italic; }
-.article-markdown figure { margin:2rem 0; } .article-markdown img { max-width:100%; height:auto; max-height:550px; object-fit:cover; }
+.article-markdown figure { width:fit-content; max-width:100%; margin:2rem auto; }
+.article-markdown img { display:block; margin:0 auto; max-width:100%; width:auto; height:auto; max-height:550px; object-fit:contain; }
+.article-markdown .article-image-left { margin-left:0; margin-right:auto; }
+.article-markdown .article-image-right { margin-left:auto; margin-right:0; }
+.article-markdown .odyssey-align-left { text-align:left; }
+.article-markdown .odyssey-align-center { text-align:center; }
+.article-markdown .odyssey-align-right { text-align:right; }
+.article-markdown .odyssey-align-justify { text-align:justify; }
 .article-markdown figcaption { text-align:center; font-size:.8rem; font-style:italic; }
 .article-markdown .article-faq { background:white; border:1px solid #d7dfd9; border-radius:4px; margin:.6rem 0; padding:0 1.1rem; }
 .article-markdown summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; cursor:pointer; padding:1rem 0; list-style:none; }

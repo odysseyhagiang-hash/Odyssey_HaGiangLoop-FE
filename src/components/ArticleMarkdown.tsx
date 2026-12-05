@@ -4,6 +4,7 @@ import type { Root, Element, ElementContent } from 'hast';
 import { headingId, isContents, isFaq, nodeText } from '../lib/articleTools';
 import { blogImageOnError } from '../lib/utils';
 import './article-markdown.css';
+import { imageFormat, remarkArticleFormatting } from '../lib/articleFormatting';
 
 function rehypeArticle() {
   return (tree: Root) => {
@@ -74,8 +75,9 @@ export function ArticleMarkdown({ body, preview = false }: { body: string; previ
     if (!href?.startsWith('#') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if (moveTo(href)) { event.preventDefault(); if (!preview && window.location.hash !== href) history.pushState(null, '', href); }
   }}>
-    <ReactMarkdown skipHtml rehypePlugins={[rehypeArticle]} components={{
-      img: ({ src, alt }) => <figure><img src={src} alt={alt || ''} onError={blogImageOnError(src || alt || '')} />{alt && <figcaption>{alt}</figcaption>}</figure>,
+    <ReactMarkdown skipHtml remarkPlugins={[remarkArticleFormatting]} rehypePlugins={[rehypeArticle]} components={{
+      p: ({ children, className }) => <div className={`article-paragraph ${className || ''}`}>{children}</div>,
+      img: ({ src, alt, title }) => { const format = imageFormat(title); return <figure className={`article-image-${format.align}`} style={{ width: format.width }}><img src={src} alt={alt || ''} onError={blogImageOnError(src || alt || '')} />{alt && <figcaption>{alt}</figcaption>}</figure>; },
     }}>{body}</ReactMarkdown>
   </div>;
 }

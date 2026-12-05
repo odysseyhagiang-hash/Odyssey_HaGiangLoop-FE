@@ -1,4 +1,5 @@
 import { ArticleTools } from '../components/ArticleTools';
+import { ArticleFormatting } from '../components/ArticleFormatting';
 import { ArticleMarkdown } from '../components/ArticleMarkdown';
 import { ARTICLE_TOOLS_MARKER } from '../lib/articleTools';
 import React, { useEffect, useState, useRef } from 'react';
@@ -41,7 +42,7 @@ import {
   apiGetPosts, apiSavePost, apiDeletePost, apiUploadBlogImage,
   apiGetContacts, apiUpdateContactStatus, apiDeleteContact,
   apiGetSubscribers, apiDeleteSubscriber,
-  apiVerifyAuth, apiLogout,
+  apiVerifyAuth, apiLogout, apiGetPublishingConfig,
 } from '../lib/api';
 import { BlogPost } from '../lib/types';
 import { blogImageOnError, cn } from '../lib/utils';
@@ -55,6 +56,9 @@ const TOPIC_LABELS: Record<string, string> = {
   'book-private-tour': 'Book Private Tour',
   'book-group-tour': 'Book Group Tour',
   'book-car-tour': 'Book Car Tour',
+  'book-luxury-tour': 'Book Luxury Tour',
+  'book-jeep-tour': 'Book Jeep Tour',
+  'book-hagiang-caobang-tour': 'Book Ha Giang–Cao Bang Tour',
   'get-a-motorbike': 'Get A Motorbike',
   'book-a-room': 'Book a Room',
   'book-bus': 'Book Bus',
@@ -186,12 +190,20 @@ export function Admin() {
 
   // Search & Filter
   const [blogSearch, setBlogSearch] = useState('');
+  const [blogStatusFilter, setBlogStatusFilter] = useState('all');
   const [contactFilter, setContactFilter] = useState<'all' | 'new' | 'replied' | 'archived'>('all');
 
   // Blog Editor state
   const [isBlogModalOpen, setIsBlogModalOpen] = useState(false);
   const [isSavingBlog, setIsSavingBlog] = useState(false);
   const [editingPost, setEditingPost] = useState<BlogPost | null>(null);
+  const [saveStatus, setSaveStatus] = useState<NonNullable<BlogPost['status']>>('draft');
+  const [publishTime, setPublishTime] = useState('');
+  const [schedulerEnabled, setSchedulerEnabled] = useState(false);
+  const [saveNotice, setSaveNotice] = useState('');
+  const [editorDirty, setEditorDirty] = useState(false);
+  const requestId = useRef('');
+  const lastSaved = useRef('');
   const [blogForm, setBlogForm] = useState({
     title: '',
     slug: '',
@@ -203,6 +215,12 @@ export function Admin() {
   });
   const [blogErrors, setBlogErrors] = useState<Record<string, string>>({});
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  useEffect(() => {
+    if (!isBlogModalOpen || (!editorDirty && !selectedFile)) return;
+    const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ''; };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [isBlogModalOpen, editorDirty, selectedFile]);
   const [previewUrl, setPreviewUrl] = useState<string>('');
 
   // Blog Content Editor Toolbar State
@@ -341,9 +359,10 @@ export function Admin() {
   // Load data on mount & keep updated in real-time
   useEffect(() => {
     if (!authenticated) return;
+    apiGetPublishingConfig().then(config => setSchedulerEnabled(config.schedulerEnabled)).catch(() => setSchedulerEnabled(false));
 
     const refreshData = () => {
-      apiGetPosts().then(posts => setPostsList(posts));
+      apiGetPosts(true).then(posts => setPostsList(posts)).catch(err => setSaveNotice(err.message));
       apiGetContacts().then(contacts => setContactsList(contacts));
       apiGetSubscribers().then(subs => setSubscribersList(subs));
     };
@@ -379,6 +398,7 @@ export function Admin() {
 
   // Blog Form changes & validation
   const handleBlogFormChange = (key: string, value: string) => {
+    setEditorDirty(true);
     setBlogForm((prev) => {
       const next = { ...prev, [key]: value };
       if (key === 'title' && !editingPost) {
@@ -395,6 +415,12 @@ export function Admin() {
 
 
   const openBlogEditor = (post: BlogPost | null) => {
+    setEditorDirty(false);
+    requestId.current = crypto.randomUUID();
+    setSaveStatus(post?.status || 'draft');
+    setPublishTime(post?.publishAt ? new Date(new Date(post.publishAt).getTime() + 7 * 3600000).toISOString().slice(0, 16) : '');
+    setSaveNotice('');
+    lastSaved.current = '';
     setSelectedFile(null);
     setBodyTab('write');
     setUploadError(null);
@@ -429,49 +455,77 @@ export function Admin() {
     setIsBlogModalOpen(true);
   };
 
-  const handleSaveBlog = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSaveBlog = async (e?: React.FormEvent, action: 'save' | 'preview' = 'save') => {
+    e?.preventDefault();
+    if (isSavingBlog) return;
+    const draftCopy = action === 'preview' && editingPost?.status === 'published';
+    const targetStatus = action === 'preview' && (draftCopy || saveStatus === 'published') ? 'draft' : saveStatus;
+    const previewTab = action === 'preview' ? window.open('about:blank', '_blank') : null;
+    if (previewTab) { previewTab.opener = null; previewTab.document.title = 'Saving article preview…'; }
     const errors: Record<string, string> = {};
     if (!blogForm.title.trim()) errors.title = 'Title is required';
+    if (blogForm.title.trim().length > 200) errors.title = 'Title must be 200 characters or fewer';
     if (!blogForm.slug.trim()) errors.slug = 'Slug is required';
     if (!blogForm.excerpt.trim()) errors.excerpt = 'Excerpt is required';
+    if (blogForm.excerpt.trim().length > 500) errors.excerpt = 'Excerpt must be 500 characters or fewer';
     if (!blogForm.body.trim()) errors.body = 'Content body is required';
+    if (targetStatus === 'scheduled' && (!schedulerEnabled || !publishTime || new Date(publishTime + '+07:00').getTime() <= Date.now())) errors.publishAt = 'Automatic publication must be enabled; choose a future date/time in Vietnam (UTC+7).';
 
     if (Object.keys(errors).length > 0) {
       setBlogErrors(errors);
+      previewTab?.close();
       return;
     }
 
     if (!blogForm.cover && !selectedFile) {
       errors.cover = 'Cover image is required';
       setBlogErrors(errors);
+      previewTab?.close();
       return;
     }
 
     const postData: Omit<BlogPost, 'cover'> = {
-      _id: editingPost?._id,
+      _id: draftCopy ? undefined : editingPost?._id,
+      updatedAt: draftCopy ? undefined : editingPost?.updatedAt,
+      status: targetStatus,
+      publishAt: targetStatus === 'scheduled' ? new Date(publishTime + '+07:00').toISOString() : null,
+      clientRequestId: requestId.current,
       slug: blogForm.slug,
       title: blogForm.title,
       excerpt: blogForm.excerpt,
-      body: blogForm.body.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean),
+      body: [blogForm.body],
       date: editingPost ? editingPost.date : new Date().toISOString().split('T')[0],
       readingTime: blogForm.readingTime || '5 min read',
       category: blogForm.category,
     };
 
     setIsSavingBlog(true);
+    setBlogErrors({});
+    setSaveNotice('Saving to server…');
     try {
       // Ảnh cover mới chọn được upload lên Cloudinary khi bấm Save, rồi lưu URL làm cover
       const coverUrl = selectedFile ? (await apiUploadBlogImage(selectedFile)).url : blogForm.cover;
-      await apiSavePost(postData, coverUrl);
-      const updated = await apiGetPosts();
-      setPostsList(updated);
-      setIsBlogModalOpen(false);
+      if (selectedFile) { setBlogForm(current => ({ ...current, cover: coverUrl })); setPreviewUrl(coverUrl); setSelectedFile(null); }
+      const saved = await apiSavePost(postData, coverUrl);
+      setEditingPost(saved);
+      setSaveStatus(saved.status || 'draft');
+      setEditorDirty(false);
+      setBlogForm(current => ({ ...current, cover: saved.cover, slug: saved.slug }));
+      lastSaved.current = JSON.stringify({ ...blogForm, cover: saved.cover, slug: saved.slug });
+      setPostsList(current => [saved, ...current.filter(post => post._id !== saved._id)]);
+      setSaveNotice(`Saved to server at ${new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Ho_Chi_Minh' })} (Vietnam). Status: ${saved.status}.`);
       setSelectedFile(null);
+      if (action === 'preview') {
+        const url = `${window.location.origin}/admin/preview/${saved._id}`;
+        if (previewTab) previewTab.location.replace(url);
+        else setSaveNotice(`Saved. Allow popups, or open preview: ${url}`);
+      }
     } catch (err) {
+      previewTab?.close();
       console.error('Failed to save blog post to backend', err);
-      errors.title = 'Failed to save to backend server';
+      errors.save = (err as Error).message || 'Unable to save. Your changes have been kept.';
       setBlogErrors(errors);
+      setSaveNotice('Not saved to server. Your changes are still in this form.');
     } finally {
       setIsSavingBlog(false);
     }
@@ -488,10 +542,10 @@ export function Admin() {
         if (post) {
           try {
             await apiDeletePost(post._id || '', slug);
-            const updated = await apiGetPosts();
-            setPostsList(updated);
+            setPostsList(current => current.filter(item => item._id !== post._id));
           } catch (err) {
             console.error('Failed to delete blog post from backend', err);
+            setSaveNotice((err as Error).message || 'Delete failed. The article has not been removed from the list.');
           }
         }
       }
@@ -749,7 +803,7 @@ export function Admin() {
   };
 
   // Filtering
-  const filteredPosts = postsList.filter(p =>
+  const filteredPosts = postsList.filter(p => (blogStatusFilter === 'all' || (p.status || 'published') === blogStatusFilter)).filter(p =>
     p.title.toLowerCase().includes(blogSearch.toLowerCase()) ||
     p.excerpt.toLowerCase().includes(blogSearch.toLowerCase())
   );
@@ -953,6 +1007,7 @@ export function Admin() {
                 </button>
               </div>
 
+              <div className="mb-4 space-y-2"><label className="text-sm">Article status <select aria-label="Filter article status" className="rounded-lg border p-2" value={blogStatusFilter} onChange={e => { setBlogStatusFilter(e.target.value); setBlogPage(1); }}><option value="all">All</option><option value="draft">Draft</option><option value="scheduled">Scheduled</option><option value="published">Published</option></select></label>{saveNotice && <p role="status" className="text-sm">{saveNotice}</p>}</div>
               {/* Blog list */}
               {filteredPosts.length === 0 ? (
                 <div className="rounded-5xl border border-dashed border-ink/10 p-12 text-center text-ink-muted bg-white/50">
@@ -973,7 +1028,7 @@ export function Admin() {
                         />
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 text-[10px] uppercase tracking-wider font-bold text-forest-500">
-                            {post.category} · {post.readingTime}
+                            {post.category} · {post.readingTime} · {post.status || 'published'}{post.publishAt && ` · ${new Date(post.publishAt).toLocaleString('en-GB', { timeZone: 'Asia/Ho_Chi_Minh' })} Vietnam`}
                           </div>
                           <h3 className="mt-2 font-display text-lg leading-snug truncate">{post.title}</h3>
                           <p className="mt-1 text-xs text-ink-muted truncate">
@@ -1231,7 +1286,7 @@ export function Admin() {
                 {editingPost ? 'Edit Article' : 'Create Article'}
               </h3>
               <button
-                onClick={() => setIsBlogModalOpen(false)}
+                onClick={() => { if ((!editorDirty && !selectedFile) || window.confirm('Close without saving your changes?')) setIsBlogModalOpen(false); }}
                 className="flex h-8 w-8 items-center justify-center rounded-full border border-ink/10 hover:bg-ink/5"
               >
                 <XIcon className="h-4 w-4" />
@@ -1239,7 +1294,14 @@ export function Admin() {
             </header>
 
             <div className="overflow-y-auto px-8 pr-6 flex-1 py-4">
-              <form id="blog-form" onSubmit={handleSaveBlog} className="space-y-5">
+              <form id="blog-form" onSubmit={handleSaveBlog} className="space-y-5"><fieldset disabled={isSavingBlog} className="space-y-5">
+                <div className="rounded-2xl border p-4 space-y-3">
+                  <label className="block text-sm">Save as <select aria-label="Publication status" value={saveStatus} onChange={e => { setSaveStatus(e.target.value as NonNullable<BlogPost['status']>); setEditorDirty(true); }} className="ml-3 rounded-lg border p-2"><option value="draft">Draft — private</option><option value="scheduled" disabled={!schedulerEnabled}>Scheduled — private until published</option><option value="published">Published — public</option></select></label>
+                  {saveStatus === 'scheduled' && <label className="block text-sm">Publication time (Vietnam, UTC+7)<input aria-label="Publication time Vietnam" type="datetime-local" value={publishTime} onChange={e => { setPublishTime(e.target.value); setEditorDirty(true); }} className="ml-2 rounded-lg border p-2" />{blogErrors.publishAt && <span role="alert" className="block text-red-700">{blogErrors.publishAt}</span>}</label>}
+                  {!schedulerEnabled && <p className="text-xs text-ink-muted">Automatic publication is not enabled yet. You can save drafts and publish manually.</p>}
+                  {saveNotice && <p role="status" className="text-sm">{saveNotice}</p>}
+                  {blogErrors.save && <p role="alert" className="text-sm text-red-700">{blogErrors.save}</p>}
+                </div>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <TextField
                     label="Article Title"
@@ -1331,6 +1393,7 @@ export function Admin() {
                   placeholder="A short summary of the article displayed on lists..."
                   onChange={e => handleBlogFormChange('excerpt', e.target.value)}
                 />
+                <p className={blogForm.excerpt.trim().length > 500 ? 'text-xs text-red-700' : 'text-xs text-ink-muted'}>{blogForm.excerpt.trim().length}/500 characters</p>
 
                 <div>
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
@@ -1362,6 +1425,7 @@ export function Admin() {
                   </div>
 
                   <ArticleTools body={blogForm.body} onChange={value => handleBlogFormChange('body', value)} insertLink={(label, href) => insertTextAtCursor('***[', '](' + href + ')***', label)} />
+                  <ArticleFormatting body={blogForm.body} onChange={value => handleBlogFormChange('body', value)} textarea={textareaRef} />
 
                   {bodyTab === 'write' ? (
                     <div>
@@ -1521,7 +1585,7 @@ export function Admin() {
                 </div>
 
 
-              </form>
+              </fieldset></form>
             </div>
 
             <div className="flex justify-end gap-3 p-8 pt-4 border-t border-ink/5 shrink-0 bg-white">
@@ -1529,10 +1593,11 @@ export function Admin() {
                 type="button"
                 variant="outline"
                 disabled={isSavingBlog}
-                onClick={() => setIsBlogModalOpen(false)}
+                onClick={() => { if (window.confirm('Close this editor? Any changes not saved to the server will be lost.')) setIsBlogModalOpen(false); }}
               >
                 Cancel
               </Button>
+              <Button type="button" variant="outline" disabled={isSavingBlog} onClick={() => void handleSaveBlog(undefined, 'preview')}>{editingPost?.status === 'published' ? 'Save Draft Copy & Preview' : 'Save & Preview in new tab'}</Button>
               <Button type="submit" form="blog-form" variant="gold" disabled={isSavingBlog}>
                 {isSavingBlog ? (
                   <span className="flex items-center gap-2">
@@ -1540,7 +1605,7 @@ export function Admin() {
                     {editingPost ? 'Saving...' : 'Publishing...'}
                   </span>
                 ) : (
-                  editingPost ? 'Save Changes' : 'Publish Article'
+                  saveStatus === 'draft' ? 'Save Draft' : saveStatus === 'scheduled' ? 'Save Schedule' : editingPost?.status === 'published' ? 'Update Published Article' : 'Publish Article'
                 )}
               </Button>
             </div>
@@ -1872,3 +1937,4 @@ export function Admin() {
     </main>
   );
 }
+

@@ -30,6 +30,7 @@ const Contact = lazy(() => import('./pages/Contact').then((m) => ({ default: m.C
 const Booking = lazy(() => import('./pages/Booking').then((m) => ({ default: m.Booking })));
 const Terms = lazy(() => import('./pages/Terms').then((m) => ({ default: m.Terms })));
 const Admin = lazy(() => import('./pages/Admin').then((m) => ({ default: m.Admin })));
+const ArticlePreview = lazy(() => import('./pages/ArticlePreview').then((m) => ({ default: m.ArticlePreview })));
 const Login = lazy(() => import('./pages/Login').then((m) => ({ default: m.Login })));
 const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })));
 
@@ -66,6 +67,7 @@ function AppContent() {
             <Route path="/booking" element={<Booking />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/admin" element={<Admin />} />
+            <Route path="/admin/preview/:id" element={<ArticlePreview />} />
             <Route path="/login" element={<Login />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
