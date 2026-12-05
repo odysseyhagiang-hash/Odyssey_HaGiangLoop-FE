@@ -1,3 +1,6 @@
+import { ArticleTools } from '../components/ArticleTools';
+import { ArticleMarkdown } from '../components/ArticleMarkdown';
+import { ARTICLE_TOOLS_MARKER } from '../lib/articleTools';
 import React, { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
@@ -1358,6 +1361,8 @@ export function Admin() {
                     </div>
                   </div>
 
+                  <ArticleTools body={blogForm.body} onChange={value => handleBlogFormChange('body', value)} insertLink={(label, href) => insertTextAtCursor('***[', '](' + href + ')***', label)} />
+
                   {bodyTab === 'write' ? (
                     <div>
                       {/* Editor Toolbar */}
@@ -1491,7 +1496,7 @@ export function Admin() {
                   ) : (
                     /* Live Preview Tab */
                     <div className="rounded-2xl border border-ink/10 bg-white p-6 max-h-[450px] overflow-y-auto">
-                      <ReactMarkdown
+                      {blogForm.body.includes(ARTICLE_TOOLS_MARKER) ? <ArticleMarkdown body={blogForm.body} preview /> : <ReactMarkdown
                         components={{
                           h2: ({ children }) => <h2 className="mt-6 mb-2 font-display text-xl font-bold text-ink">{children}</h2>,
                           h3: ({ children }) => <h3 className="mt-4 mb-2 font-display text-lg font-bold text-ink">{children}</h3>,
@@ -1510,7 +1515,7 @@ export function Admin() {
                         }}
                       >
                         {blogForm.body}
-                      </ReactMarkdown>
+                      </ReactMarkdown>}
                     </div>
                   )}
                 </div>
