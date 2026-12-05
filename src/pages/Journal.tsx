@@ -22,14 +22,16 @@ export function Journal() {
 
   const [postsList, setPostsList] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     apiGetPosts().then((posts) => {
       setPostsList(posts);
       setLoading(false);
-    });
+    }).catch(() => { setLoadError(true); setLoading(false); });
   }, []);
 
+  if (loadError) return <main className="p-10"><h1>Articles temporarily unavailable</h1><p role="alert">Please reload this page in a moment.</p></main>;
   if (loading) {
     return (
       <main id="main" className="w-full bg-canvas">
