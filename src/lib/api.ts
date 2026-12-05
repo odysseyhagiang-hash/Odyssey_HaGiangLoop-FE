@@ -1,10 +1,22 @@
 import { BlogPost } from './types';
-import { getPosts, savePost as saveLocalPost, deletePost as deleteLocalPost } from './storage';
+import { deletePost as deleteLocalPost } from './storage';
 import { blogFallbackImage } from './utils';
 
 const getApiBase = () => {
   return import.meta.env.VITE_API_URL ?? `${window.location.protocol}//${window.location.hostname}:5000/api`;
 };
+
+export class ApiError extends Error {
+  constructor(message: string, public status: number) { super(message); }
+}
+async function confirmedResponse(res: Response) {
+  const json = await res.json().catch(() => null);
+  if (!res.ok || !json?.success) {
+    const message = res.status === 401 ? 'Your session expired. Your changes are still here. Sign in in another tab, then retry.' : json?.message || `Unable to save (${res.status}). Please retry; your changes have been kept.`;
+    throw new ApiError(message, res.status);
+  }
+  return json;
+}
 
 // ─── Review stats (Google + TripAdvisor) ──────────────────────────────────────
 
@@ -79,9 +91,12 @@ export async function apiVerifyAuth(): Promise<boolean> {
 
 // Map backend blog model to frontend BlogPost!
 const mapBackendToFrontend = (item: any): BlogPost => {
-  const body = item.content ? item.content.split('\n\n').filter(Boolean) : [];
+  const body = item.content ? [item.content] : [];
   return {
     _id: item._id,
+    status: item.status || 'published',
+    publishAt: item.publishAt || null,
+    updatedAt: item.updatedAt,
     slug: item.slug,
     title: item.title,
     excerpt: item.excerpt || '',
@@ -93,9 +108,9 @@ const mapBackendToFrontend = (item: any): BlogPost => {
   };
 };
 
-export async function apiGetPosts(): Promise<BlogPost[]> {
+export async function apiGetPosts(admin = false): Promise<BlogPost[]> {
   try {
-    const res = await fetch(`${getApiBase()}/blogs?limit=100`);
+    const res = await fetch(`${getApiBase()}/blogs${admin ? '/admin' : ''}?limit=100`, { credentials: 'include', cache: 'no-store' });
     if (!res.ok) throw new Error('API server returned error');
     const json = await res.json();
     if (json.success && json.data?.blogs) {
@@ -103,14 +118,14 @@ export async function apiGetPosts(): Promise<BlogPost[]> {
     }
     throw new Error('API returned unsuccessful response');
   } catch (err) {
-    console.warn('[API] Failed to fetch blogs from backend, using localStorage fallback', err);
-    return getPosts();
+    throw err;
   }
 }
 
 export async function apiGetPostBySlug(slug: string): Promise<BlogPost | undefined> {
   try {
     const res = await fetch(`${getApiBase()}/blogs/${slug}`);
+    if (res.status === 404) return undefined;
     if (!res.ok) throw new Error('API server returned error');
     const json = await res.json();
     if (json.success && json.data) {
@@ -118,9 +133,7 @@ export async function apiGetPostBySlug(slug: string): Promise<BlogPost | undefin
     }
     throw new Error('API returned unsuccessful response');
   } catch (err) {
-    console.warn(`[API] Failed to fetch blog by slug ${slug} from backend, using localStorage fallback`, err);
-    const posts = getPosts();
-    return posts.find(p => p.slug === slug);
+    throw err;
   }
 }
 
@@ -159,7 +172,10 @@ export async function apiSavePost(
     content: postData.body.join('\n\n'),
     readingTime: postData.readingTime,
     category: postData.category,
-    status: 'published', // Default to published on save from admin page
+    status: postData.status || 'published',
+    publishAt: postData.publishAt || null,
+    expectedUpdatedAt: postData.updatedAt,
+    clientRequestId: postData._id ? undefined : postData.clientRequestId,
     cover: coverUrl, // static path, e.g. /Blog/12.webp
   };
 
@@ -174,30 +190,17 @@ export async function apiSavePost(
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
       credentials: 'include',
+      signal: AbortSignal.timeout(90000),
     });
 
-    if (!res.ok) {
-      const errorText = await res.text();
-      throw new Error(`Server returned ${res.status}: ${errorText}`);
-    }
-
-    const json = await res.json();
+    const json = await confirmedResponse(res);
     if (json.success && json.data) {
       const savedPost = mapBackendToFrontend(json.data);
-      // Synchronize with local storage as secondary backup
-      saveLocalPost(savedPost);
       return savedPost;
     }
     throw new Error('API save returned unsuccessful response');
   } catch (err) {
-    console.warn('[API] Failed to save blog to backend, using localStorage fallback', err);
-    const localPost: BlogPost = {
-      ...postData,
-      cover: coverUrl,
-      date: postData.date || new Date().toISOString().split('T')[0],
-    };
-    saveLocalPost(localPost);
-    return localPost;
+    throw err;
   }
 }
 
@@ -207,26 +210,31 @@ export async function apiDeletePost(idOrSlug: string, slug: string): Promise<boo
     : `${getApiBase()}/blogs/${slug}`; // Fallback
 
   try {
-    const res = await fetch(url, { method: 'DELETE', credentials: 'include' });
-    if (!res.ok) throw new Error('API server returned error during delete');
-    const json = await res.json();
+    const res = await fetch(url, { method: 'DELETE', credentials: 'include', signal: AbortSignal.timeout(90000) });
+    const json = await confirmedResponse(res);
     if (json.success) {
       deleteLocalPost(slug);
       return true;
     }
     throw new Error('API delete returned unsuccessful response');
   } catch (err) {
-    console.warn(`[API] Failed to delete blog ${slug} from backend, using localStorage fallback`, err);
-    deleteLocalPost(slug);
-    return true;
+    throw err;
   }
+}
+
+export async function apiGetAdminPost(id: string): Promise<BlogPost> {
+  const res = await fetch(`${getApiBase()}/blogs/admin/${encodeURIComponent(id)}`, { credentials: 'include', cache: 'no-store' });
+  return mapBackendToFrontend((await confirmedResponse(res)).data);
+}
+export async function apiGetPublishingConfig(): Promise<{ schedulerEnabled: boolean }> {
+  const res = await fetch(`${getApiBase()}/blogs/admin/config`, { credentials: 'include', cache: 'no-store' });
+  return (await confirmedResponse(res)).data;
 }
 
 // ─── Contact API ──────────────────────────────────────────────────────────────
 
 import {
   ContactSubmission,
-  saveContact as saveLocalContact,
   getContacts as getLocalContacts,
   updateContactStatus as updateLocalContactStatus,
   deleteContact as deleteLocalContact,
@@ -249,20 +257,19 @@ const mapContact = (item: any): ContactSubmission => ({
 });
 
 export async function apiSaveContact(
-  payload: Omit<ContactSubmission, 'id' | 'date' | 'status'>
+  payload: Omit<ContactSubmission, 'id' | 'date' | 'status'>,
+  clientRequestId?: string
 ): Promise<void> {
   try {
     const res = await fetch(`${getApiBase()}/contacts`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({ ...payload, clientRequestId }),
+      signal: AbortSignal.timeout(90000),
     });
-    if (!res.ok) throw new Error(`Server ${res.status}`);
-    const json = await res.json();
-    if (!json.success) throw new Error('API returned unsuccessful');
+    await confirmedResponse(res);
   } catch (err) {
-    console.warn('[API] Failed to save contact to backend, using localStorage fallback', err);
-    saveLocalContact(payload);
+    throw err;
   }
 }
 
