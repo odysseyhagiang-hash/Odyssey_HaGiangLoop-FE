@@ -48,6 +48,8 @@ function AppContent() {
         </a>
       )}
       {!isAdmin && <Navbar />}
+      {/* Reserve a full viewport while route chunks or article data load. */}
+      <div className={isAdmin ? 'contents' : 'min-h-screen'}>
       <ErrorBoundary>
         <Suspense fallback={<RouteLoader />}>
           <Routes>
@@ -73,6 +75,7 @@ function AppContent() {
           </Routes>
         </Suspense>
       </ErrorBoundary>
+      </div>
       {!isAdmin && <Footer />}
       {!isAdmin && <FloatingActions />}
       {!isAdmin && <CreatorPopup />}
