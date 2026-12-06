@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { brand } from '../lib/data';
+import { canonicalUrl } from '../lib/canonical';
 
 export interface SeoConfig {
   title: string;
@@ -21,7 +22,9 @@ function upsertMeta(selector: string, attr: 'name' | 'property', key: string, co
 }
 
 function upsertCanonical(href: string) {
-  let el = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  const links = Array.from(document.head.querySelectorAll<HTMLLinkElement>('link[rel~="canonical"]'));
+  let el = links.shift();
+  links.forEach(duplicate => duplicate.remove());
   if (!el) {
     el = document.createElement('link');
     el.setAttribute('rel', 'canonical');
@@ -50,9 +53,10 @@ export function useSeo({ title, description, image, type = 'website', disableSuf
       upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', image);
     }
 
-    const canonicalHref = canonical || (typeof window !== 'undefined' ? `${window.location.origin}${window.location.pathname}` : '');
+    const canonicalHref = canonicalUrl(canonical || window.location.href);
     if (canonicalHref) {
       upsertCanonical(canonicalHref);
+      upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonicalHref);
     }
   }, [title, description, image, type, disableSuffix, canonical]);
 }
