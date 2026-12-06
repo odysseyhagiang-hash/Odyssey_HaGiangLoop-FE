@@ -38,6 +38,7 @@ export function JournalPost({ previewPost }: { previewPost?: BlogPost } = {}) {
     description: post ? post.excerpt : 'This article could not be found.',
     image: post?.cover,
     type: 'article',
+    ready: !loading && !!post && post.slug === slug,
     canonical: slug ? `https://www.odysseyhagiangloop.com/blog/${slug}` : undefined,
   });
 
@@ -63,7 +64,7 @@ export function JournalPost({ previewPost }: { previewPost?: BlogPost } = {}) {
   return (
     <main id="main" className="w-full bg-canvas">
       <PageHero
-        eyebrow={`${post.category} · ${post.readingTime}`}
+        eyebrow={`${post.category} Â· ${post.readingTime}`}
         title={post.title}
         description={post.excerpt}
         image={post.cover}
@@ -80,7 +81,7 @@ export function JournalPost({ previewPost }: { previewPost?: BlogPost } = {}) {
             </Link>
 
             <p className="mt-8 border-b border-ink/10 pb-8 text-xs uppercase tracking-[0.16em] text-ink-muted">
-              {previewPost ? `Private preview · ${post.status}` : `Published on ${formatDate(post.date)}`}
+              {previewPost ? `Private preview Â· ${post.status}` : `Published on ${formatDate(post.date)}`}
             </p>
           </Reveal>
 
