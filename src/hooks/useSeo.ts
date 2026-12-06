@@ -38,7 +38,7 @@ function upsertCanonical(href: string) {
 /** Applies document title, description and Open Graph / Twitter metadata for a route. */
 export function useSeo({ title, description, image, type = 'website', disableSuffix, canonical, ready = true }: SeoConfig): void {
   useEffect(() => {
-    const fullTitle = disableSuffix ? title : `${title} Â· ${brand.name}`;
+    const fullTitle = disableSuffix ? title : `${title} · ${brand.name}`;
     document.title = fullTitle;
 
     upsertMeta('meta[name="description"]', 'name', 'description', description);
