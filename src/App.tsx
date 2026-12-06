@@ -1,4 +1,5 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
+import { installWhatsAppTracking } from './lib/analytics';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
@@ -35,6 +36,7 @@ const Login = lazy(() => import('./pages/Login').then((m) => ({ default: m.Login
 const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })));
 
 function AppContent() {
+  useEffect(installWhatsAppTracking, []);
   const location = useLocation();
   const isAdmin = location.pathname.startsWith('/admin') || location.pathname.startsWith('/login');
 
@@ -91,3 +93,4 @@ export function App() {
     </BrowserRouter>);
 
 }
+

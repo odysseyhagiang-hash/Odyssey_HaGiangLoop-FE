@@ -10,6 +10,7 @@ import { Reveal } from '../components/ui/Reveal';
 import { Container, Section } from '../components/ui/Section';
 
 import { apiSaveContact } from '../lib/api';
+import { trackConfirmedLead } from '../lib/analytics';
 
 type Status = 'idle' | 'submitting' | 'sent';
 
@@ -29,7 +30,7 @@ const topics = [
   { value: 'book-car-tour', label: 'Book Car Tour' },
   { value: 'book-luxury-tour', label: 'Book Luxury Tour' },
   { value: 'book-jeep-tour', label: 'Book Jeep Tour' },
-  { value: 'book-hagiang-caobang-tour', label: 'Book Ha Giang–Cao Bang Tour' },
+  { value: 'book-hagiang-caobang-tour', label: 'Book Ha Giangâ€“Cao Bang Tour' },
   { value: 'get-a-motorbike', label: 'Get A Motorbike' },
   { value: 'book-a-room', label: 'Book a Room' },
   { value: 'book-bus', label: 'Book Bus' },
@@ -185,7 +186,10 @@ export function Contact() {
       guests: form.guests,
       topic: form.topic,
       message: form.message
-    }, sendKey.current).then(() => setStatus('sent')).catch(err => { setSendError(err.message || 'We could not confirm receipt. Please retry; your message is still here.'); setStatus('idle'); }).finally(() => { sending.current = false; });
+    }, sendKey.current).then(() => {
+      setStatus('sent');
+      trackConfirmedLead(sendKey.current);
+    }).catch(err => { setSendError(err.message || 'We could not confirm receipt. Please retry; your message is still here.'); setStatus('idle'); }).finally(() => { sending.current = false; });
   };
 
 
@@ -330,7 +334,7 @@ export function Contact() {
                     disabled={status === 'submitting'}
                     className="w-full sm:w-auto">
 
-                    {status === 'submitting' ? 'Sending…' : 'Send message'}
+                    {status === 'submitting' ? 'Sendingâ€¦' : 'Send message'}
                   </Button>
                 </form>
               )}
