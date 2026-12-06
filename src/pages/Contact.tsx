@@ -30,7 +30,7 @@ const topics = [
   { value: 'book-car-tour', label: 'Book Car Tour' },
   { value: 'book-luxury-tour', label: 'Book Luxury Tour' },
   { value: 'book-jeep-tour', label: 'Book Jeep Tour' },
-  { value: 'book-hagiang-caobang-tour', label: 'Book Ha Giangâ€“Cao Bang Tour' },
+  { value: 'book-hagiang-caobang-tour', label: 'Book Ha Giang–Cao Bang Tour' },
   { value: 'get-a-motorbike', label: 'Get A Motorbike' },
   { value: 'book-a-room', label: 'Book a Room' },
   { value: 'book-bus', label: 'Book Bus' },
@@ -334,7 +334,7 @@ export function Contact() {
                     disabled={status === 'submitting'}
                     className="w-full sm:w-auto">
 
-                    {status === 'submitting' ? 'Sendingâ€¦' : 'Send message'}
+                    {status === 'submitting' ? 'Sending…' : 'Send message'}
                   </Button>
                 </form>
               )}
