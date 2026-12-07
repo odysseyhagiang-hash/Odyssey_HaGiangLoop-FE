@@ -2,6 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { ApiError, fetchServerContacts } from '../lib/api';
 import type { ContactSubmission } from '../lib/storage';
 
+const preference = 'odyssey-contact-alerts-on';
+const checkpoint = 'odyssey-contact-alerts-latest';
+function read(key: string) {
+  try { return sessionStorage.getItem(key) || ''; } catch { return ''; }
+}
+function store(key: string, value: string) {
+  try { sessionStorage.setItem(key, value); } catch { /* Storage may be disabled. */ }
+}
+
 function ring(audio: AudioContext) {
   if (audio.state !== 'running') return;
   const tone = audio.createOscillator();
@@ -22,7 +31,9 @@ export function ContactAlerts({ onRefresh, onOpen }: {
   onRefresh: (contacts: ContactSubmission[]) => void;
   onOpen: () => void;
 }) {
-  const [enabled, setEnabled] = useState(false);
+  const [enabled, setEnabled] = useState(() => read(preference) === '1');
+  const [soundReady, setSoundReady] = useState(false);
+  const [permission, setPermission] = useState(() => 'Notification' in window ? Notification.permission : 'denied');
   const [status, setStatus] = useState('');
   const [count, setCount] = useState(0);
   const audio = useRef<AudioContext | null>(null);
@@ -32,11 +43,13 @@ export function ContactAlerts({ onRefresh, onOpen }: {
   function enable() {
     if (!audio.current || audio.current.state === 'closed') audio.current = new AudioContext();
     const context = audio.current;
-    void context.resume().then(() => ring(context)).catch(() => setStatus('Check browser sound permissions.'));
+    context.onstatechange = () => setSoundReady(context.state === 'running');
+    void context.resume().then(() => { setSoundReady(context.state === 'running'); ring(context); }).catch(() => setSoundReady(false));
     if ('Notification' in window && Notification.permission === 'default') {
-      void Notification.requestPermission().catch(() => {});
+      void Notification.requestPermission().then(setPermission).catch(() => {});
     }
-    setStatus('Connecting…');
+    store(preference, '1');
+    if (!enabled) setStatus('Connecting…');
     setEnabled(true);
   }
 
@@ -46,6 +59,7 @@ export function ContactAlerts({ onRefresh, onOpen }: {
     if (!enabled) return;
     let timer = 0;
     let previous: Set<string> | undefined;
+    let latest = read(checkpoint);
     const controller = new AbortController();
     let notification: Notification | undefined;
     async function poll() {
@@ -53,10 +67,15 @@ export function ContactAlerts({ onRefresh, onOpen }: {
         const rows = await fetchServerContacts(controller.signal);
         if (controller.signal.aborted) return;
         onRefresh(rows);
-        const fresh = previous ? rows.filter(row => !previous!.has(row.id) && row.status === 'new') : [];
+        // MongoDB ObjectIds break ties between records created in the same millisecond.
+        const key = (row: ContactSubmission) => new Date(row.date).toISOString() + '/' + row.id;
+        const fresh = rows.filter(row => row.status === 'new' &&
+          (previous ? !previous.has(row.id) && (!latest || key(row) >= latest) : !!latest && key(row) > latest));
         // Remember IDs which disappear from the first page after a deletion or re-sort.
         previous ??= new Set();
         rows.forEach(row => previous!.add(row.id));
+        for (const row of rows) if (key(row) > latest) latest = key(row);
+        store(checkpoint, latest || '0');
         setStatus('Listening while this admin tab is open.');
         if (fresh.length) {
           setCount(n => n + fresh.length);
@@ -86,9 +105,15 @@ export function ContactAlerts({ onRefresh, onOpen }: {
 
   return <div className="mb-4 flex flex-wrap items-center gap-3 text-sm">
     <button type="button" className="rounded border px-3 py-2" aria-pressed={enabled}
-      onClick={() => { if (enabled) { setEnabled(false); setCount(0); setStatus(''); } else enable(); }}>
+      onClick={() => { if (enabled) { store(preference, ''); store(checkpoint, ''); setEnabled(false); setCount(0); setStatus(''); } else enable(); }}>
       {enabled ? 'Turn off contact alerts' : 'Enable contact alerts & sound'}
     </button>
+    {enabled && <>
+      <button type="button" className="rounded border px-3 py-2" onClick={enable}>
+        {soundReady ? 'Test sound' : 'Enable sound'}
+      </button>
+      <span>{permission === 'granted' ? 'Desktop notifications allowed.' : 'Desktop notifications need browser permission.'}</span>
+    </>}
     <span role="status">{status}</span>
     {count > 0 && <aside role="alert" className="fixed bottom-20 right-4 z-50 max-w-xs rounded-lg border bg-white p-4 text-ink shadow-lg">
       <strong>{count} new contact {count === 1 ? 'enquiry' : 'enquiries'}</strong>
