@@ -273,15 +273,17 @@ export async function apiSaveContact(
   }
 }
 
+export async function fetchServerContacts(signal?: AbortSignal): Promise<ContactSubmission[]> {
+  const res = await fetch(`${getApiBase()}/contacts?limit=200&sort=date&order=desc`, { credentials: 'include', cache: 'no-store', signal });
+  if (!res.ok) throw new ApiError('Could not refresh contacts', res.status);
+  const json = await res.json();
+  if (!json.success || !Array.isArray(json.data?.contacts)) throw new Error('Invalid contact list');
+  return json.data.contacts.map(mapContact);
+}
+
 export async function apiGetContacts(): Promise<ContactSubmission[]> {
   try {
-    const res = await fetch(`${getApiBase()}/contacts?limit=200&sort=date&order=desc`, { credentials: 'include' });
-    if (!res.ok) throw new Error(`Server ${res.status}`);
-    const json = await res.json();
-    if (json.success && json.data?.contacts) {
-      return json.data.contacts.map(mapContact);
-    }
-    throw new Error('Unexpected response shape');
+    return await fetchServerContacts();
   } catch (err) {
     console.warn('[API] Failed to get contacts, using localStorage fallback', err);
     return getLocalContacts();
