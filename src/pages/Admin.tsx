@@ -1,4 +1,5 @@
 import { ArticleTools } from '../components/ArticleTools';
+import { ContactAlerts } from '../components/ContactAlerts';
 import { ArticleFormatting } from '../components/ArticleFormatting';
 import { ArticleMarkdown } from '../components/ArticleMarkdown';
 import { ARTICLE_TOOLS_MARKER } from '../lib/articleTools';
@@ -977,6 +978,11 @@ export function Admin() {
 
         {/* Section Contents */}
         <div className="flex-1 p-6 sm:p-8 lg:p-10 overflow-y-auto mt-14 md:mt-0">
+          <ContactAlerts onRefresh={setContactsList} onOpen={() => {
+            setActiveTab('contacts');
+            setContactFilter('all');
+            setContactPage(1);
+          }} />
 
 
           {activeTab === 'blog' && (
