@@ -36,9 +36,35 @@ export function ContactAlerts({ onRefresh, onOpen }: {
   const [permission, setPermission] = useState(() => 'Notification' in window ? Notification.permission : 'denied');
   const [status, setStatus] = useState('');
   const [count, setCount] = useState(0);
+  const [windowMessage, setWindowMessage] = useState('');
+  const testTimer = useRef(0);
   const audio = useRef<AudioContext | null>(null);
   const open = useRef(onOpen);
   open.current = onOpen;
+
+  function showContactWindow(total: number, test = false) {
+    const popup = window.open('', 'odysseyStaffContactAlert', 'popup=yes,width=470,height=260');
+    if (!popup) {
+      setWindowMessage('Allow pop-ups for this site in Brave, then test again.');
+      return false;
+    }
+    const doc = popup.document;
+    doc.title = test ? 'Odyssey · Contact alert test' : 'Odyssey · New enquiry';
+    doc.documentElement.lang = 'en';
+    const title = doc.createElement('h1');
+    title.textContent = test ? 'Contact alert test' : total === 1 ? 'New contact enquiry' : total + ' new contact enquiries';
+    const note = doc.createElement('p');
+    note.textContent = test ? 'This is a test from Odyssey Admin.' : 'A guest has contacted Odyssey.';
+    const view = doc.createElement('button');
+    view.textContent = test ? 'Close test' : 'View contacts';
+    view.style.cssText = 'padding:10px 16px;background:#07513e;color:white;border:0;border-radius:6px;cursor:pointer';
+    view.onclick = () => { if (!test) { window.focus(); open.current(); setCount(0); } popup.close(); };
+    doc.body.style.cssText = 'font:16px system-ui;padding:22px;color:#123c32;background:#fafaf6';
+    doc.body.replaceChildren(title, note, view);
+    popup.focus();
+    setWindowMessage('');
+    return true;
+  }
 
   function enable() {
     if (!audio.current || audio.current.state === 'closed') audio.current = new AudioContext();
@@ -80,7 +106,7 @@ export function ContactAlerts({ onRefresh, onOpen }: {
         if (fresh.length) {
           setCount(n => n + fresh.length);
           if (audio.current) ring(audio.current);
-          if ('Notification' in window && Notification.permission === 'granted') {
+          if (!showContactWindow(fresh.length) && 'Notification' in window && Notification.permission === 'granted') {
             notification?.close();
             notification = new Notification('Odyssey · New contact enquiry', {
               body: 'Open Admin to read the message.', tag: 'odyssey-contact'
@@ -100,7 +126,7 @@ export function ContactAlerts({ onRefresh, onOpen }: {
       if (!controller.signal.aborted) timer = window.setTimeout(poll, 20000);
     }
     void poll();
-    return () => { controller.abort(); window.clearTimeout(timer); notification?.close(); };
+    return () => { controller.abort(); window.clearTimeout(timer); window.clearTimeout(testTimer.current); notification?.close(); };
   }, [enabled, onRefresh]);
 
   return <div className="mb-4 flex flex-wrap items-center gap-3 text-sm">
@@ -112,6 +138,12 @@ export function ContactAlerts({ onRefresh, onOpen }: {
       <button type="button" className="rounded border px-3 py-2" onClick={enable}>
         {soundReady ? 'Test sound' : 'Enable sound'}
       </button>
+      <button type="button" className="rounded border px-3 py-2" onClick={() => {
+        window.clearTimeout(testTimer.current);
+        setWindowMessage('Switch to another tab. The test window will open in 6 seconds.');
+        testTimer.current = window.setTimeout(() => { if (audio.current) ring(audio.current); showContactWindow(1, true); }, 6000);
+      }}>Test popup window</button>
+      <span role="status">{windowMessage}</span>
       <span>{permission === 'granted' ? 'Desktop notifications allowed.' : 'Desktop notifications need browser permission.'}</span>
     </>}
     <span role="status">{status}</span>
