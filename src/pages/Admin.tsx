@@ -1,5 +1,6 @@
 import { ArticleTools } from '../components/ArticleTools';
 import { ContactAlerts } from '../components/ContactAlerts';
+import { SettingsPanel } from '../components/admin/SettingsPanel';
 import { ArticleFormatting } from '../components/ArticleFormatting';
 import { ArticleMarkdown } from '../components/ArticleMarkdown';
 import { ARTICLE_TOOLS_MARKER } from '../lib/articleTools';
@@ -30,6 +31,7 @@ import {
   QuoteIcon,
   ReplyIcon,
   SearchIcon,
+  SettingsIcon,
   Trash2Icon,
   UserIcon,
   UsersIcon,
@@ -51,7 +53,7 @@ import { Button } from '../components/ui/Button';
 import { TextField, TextAreaField, SelectField } from '../components/ui/Field';
 
 
-type Tab = 'blog' | 'contacts' | 'subscribers';
+type Tab = 'blog' | 'contacts' | 'subscribers' | 'settings';
 
 const TOPIC_LABELS: Record<string, string> = {
   'book-private-tour': 'Book Private Tour',
@@ -909,6 +911,20 @@ export function Admin() {
               {subscribersList.length}
             </span>
           </button>
+          <button
+            onClick={() => setActiveTab('settings')}
+            className={cn(
+              "flex w-full items-center justify-between rounded-2xl px-4 py-3 text-xs uppercase tracking-wider font-semibold transition-all duration-300",
+              activeTab === 'settings'
+                ? "bg-white/10 text-white border-l-2 border-gold-300 pl-3"
+                : "hover:bg-white/5 hover:text-white"
+            )}
+          >
+            <span className="flex items-center gap-3">
+              <SettingsIcon className="h-4 w-4 text-gold-300/80" />
+              <span>Settings</span>
+            </span>
+          </button>
         </nav>
 
         {/* Footer Actions & User Card */}
@@ -960,6 +976,12 @@ export function Admin() {
               className={cn("p-2 rounded-lg text-xs", activeTab === 'subscribers' ? "text-gold-300" : "text-white/60")}
             >
               Letters
+            </button>
+            <button
+              onClick={() => setActiveTab('settings')}
+              className={cn("p-2 rounded-lg text-xs", activeTab === 'settings' ? "text-gold-300" : "text-white/60")}
+            >
+              Settings
             </button>
           </div>
         </div>
@@ -1195,6 +1217,8 @@ export function Admin() {
               )}
             </div>
           )}
+
+          {activeTab === 'settings' && <SettingsPanel />}
 
           {activeTab === 'subscribers' && (
             <div>

@@ -4,6 +4,8 @@ import { PlayIcon, Volume2Icon } from 'lucide-react';
 import { Container, Section } from '../ui/Section';
 import { Reveal } from '../ui/Reveal';
 import { SectionDivider } from '../ui/SectionDivider';
+import { useTetTheme } from '../../hooks/useSiteSettings';
+import { TetCardFrame, TetOrnaments } from '../tet/TetOrnaments';
 
 /** YouTube video ID — replace with the actual ID from the video URL */
 const YOUTUBE_ID = 'lh9lbSNs3c4';
@@ -13,6 +15,7 @@ export function VideoSection() {
   // 'muted' → autoplayed muted (scroll-triggered)
   // 'sound' → user clicked, unmuted
   const [mode, setMode] = useState<'idle' | 'muted' | 'sound'>('idle');
+  const tet = useTetTheme();
 
   /* Sentinel div inside the section — triggers autoplay when 35% visible */
   const sentinelRef = useRef<HTMLDivElement>(null);
@@ -38,7 +41,7 @@ export function VideoSection() {
       tone="forest"
       aria-labelledby="video-intro-title"
       /* Generous bottom padding so the mist divider flows cleanly below the video */
-      className="pb-40 md:pb-52 lg:pb-60"
+      className={`pb-40 md:pb-52 lg:pb-60 ${tet ? 'tet-video-section' : ''}`}
       style={{
         backgroundImage: "url('/backgrounds_section/background-TravelExperience.webp')",
         backgroundSize: 'auto 100%',
@@ -69,7 +72,7 @@ export function VideoSection() {
         </Reveal>
 
         {/* Video player */}
-        <Reveal delay={0.12} className="mx-auto mt-12 max-w-4xl sm:mt-14">
+        <Reveal delay={0.12} className={`mx-auto mt-12 max-w-4xl sm:mt-14 ${tet ? 'tet-video-frame-wrap' : ''}`}>
           <div className="group relative overflow-hidden rounded-5xl shadow-2xl shadow-black/40">
             <div className="relative aspect-video w-full bg-forest-900">
 
@@ -162,10 +165,12 @@ export function VideoSection() {
 
             </div>
           </div>
+          {tet && <TetCardFrame frame="video" />}
         </Reveal>
       </Container>
 
       <SectionDivider variant="mist" toColor="#FAFAF8" />
+      {tet && <TetOrnaments group="video" />}
     </Section>
   );
 }

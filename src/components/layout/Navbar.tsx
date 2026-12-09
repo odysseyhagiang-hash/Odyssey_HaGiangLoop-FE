@@ -5,6 +5,7 @@ import { MenuIcon, XIcon } from 'lucide-react';
 import { useScrolled } from '../../hooks/useScrolled';
 import { cn } from '../../lib/utils';
 import { Button } from '../ui/Button';
+import { useTetTheme } from '../../hooks/useSiteSettings';
 
 const links = [
   { to: '/about', label: 'About' },
@@ -22,6 +23,7 @@ export function Navbar() {
   const scrolled = useScrolled(40);
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const tet = useTetTheme();
 
   useEffect(() => setOpen(false), [location.pathname]);
 
@@ -42,7 +44,9 @@ export function Navbar() {
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
           'fixed inset-x-0 top-0 z-50 transition-all duration-700 ease-editorial',
-          solid ? 'glass-panel border-b border-ink/[0.07] py-3 shadow-soft' : 'border-b border-white/[0.08] py-6'
+          solid ? 'glass-panel border-b border-ink/[0.07] py-3 shadow-soft' : 'border-b border-white/[0.08] py-6',
+          // Giao diện Tết: gradient tối phía sau menu khi ở đầu trang chủ (CSS: src/styles/tet.css)
+          tet && !solid && 'tet-hdr-top'
         )}
       >
         <nav

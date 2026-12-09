@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRightIcon, ExternalLinkIcon, MailIcon, MapPinIcon, PhoneIcon } from 'lucide-react';
 import { brand } from '../../lib/data';
+import { useTetTheme } from '../../hooks/useSiteSettings';
+import { TetOrnaments } from '../tet/TetOrnaments';
 
 const columns = [
   {
@@ -38,8 +40,9 @@ const columns = [
 
 
 export function Footer() {
+  const tet = useTetTheme();
   return (
-    <footer className="w-full bg-ink text-white" style={{ borderTop: '3px solid #B99450' }}>
+    <footer className={`w-full bg-ink text-white ${tet ? 'tet-footer' : ''}`} style={{ borderTop: '3px solid #B99450' }}>
       <div className="mx-auto w-full max-w-[1240px] px-5 pt-16 pb-8 sm:px-8 lg:px-10 lg:pt-20 lg:pb-10">
         <div>
           <div className="hidden sm:grid gap-10 sm:grid-cols-3">
@@ -207,6 +210,7 @@ export function Footer() {
           </div>
         </div>
       </div>
+      {tet && <TetOrnaments group="footer" />}
     </footer>);
 
 }
