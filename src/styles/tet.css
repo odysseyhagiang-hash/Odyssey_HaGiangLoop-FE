@@ -159,7 +159,8 @@
   padding-bottom: 8.5rem !important;
 }
 .theme-tet .tet-faq-section::before { display: none !important; }
-.theme-tet .tet-faq-garland { left: 0; top: -8px; width: 100%; z-index: 20; }
+/* top: 0 — mép trên ảnh bị cắt phẳng, phải trùng mép nền đỏ để không lòi lên phần Gallery */
+.theme-tet .tet-faq-garland { left: 0; top: 0; width: 100%; z-index: 20; }
 
 .theme-tet .tet-faq-section h2,
 .theme-tet .tet-faq-section h2 * { color: #ffffff !important; }
