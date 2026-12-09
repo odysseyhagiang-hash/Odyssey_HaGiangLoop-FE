@@ -7,6 +7,8 @@ import { cn } from '../../lib/utils';
 import { Container, Section, SectionHeading } from '../ui/Section';
 import { useResponsivePerPage } from '../../hooks/useResponsivePerPage';
 import { formatRating, formatReviewCount, useReviewStats } from '../../hooks/useReviewStats';
+import { useTetTheme } from '../../hooks/useSiteSettings';
+import { TetOrnaments } from '../tet/TetOrnaments';
 
 // ─── helpers ─────────────────────────────────────────────────────────────────
 
@@ -365,13 +367,14 @@ function ResponsiveCarousel<T extends { id: string }>({
 type Tab = 'tripadvisor' | 'google';
 
 export function Testimonials() {
+  const tet = useTetTheme();
   const [tab, setTab] = useState<Tab>('tripadvisor');
   const [taModal, setTaModal] = useState<TripAdvisorReview | null>(null);
   const [gModal, setGModal] = useState<GoogleReview | null>(null);
   const reviewStats = useReviewStats();
 
   return (
-    <Section tone="parchment" aria-labelledby="testimonials-title">
+    <Section tone="parchment" aria-labelledby="testimonials-title" className={tet ? 'tet-reviews-section' : undefined}>
       <Container>
 
         <SectionHeading
@@ -431,6 +434,8 @@ export function Testimonials() {
         </div>
 
       </Container>
+
+      {tet && <TetOrnaments group="reviews" />}
 
       <Modal open={taModal !== null} onClose={() => setTaModal(null)}>
         {taModal && <TaModalContent review={taModal} />}

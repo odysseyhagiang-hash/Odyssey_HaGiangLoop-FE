@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { useSeo } from '../hooks/useSeo';
+import { useTetTheme } from '../hooks/useSiteSettings';
 import { images } from '../lib/data';
 import { Hero } from '../components/sections/Hero';
 import { PopularTours } from '../components/sections/PopularTours';
@@ -17,6 +19,14 @@ export function Home() {
     image: images.hero,
     disableSuffix: true
   });
+
+  // Giao diện Tết: bật/tắt trong CRM → Settings; CSS ở src/styles/tet.css nằm trong .theme-tet
+  const tet = useTetTheme();
+  useEffect(() => {
+    if (!tet) return;
+    document.documentElement.classList.add('theme-tet');
+    return () => document.documentElement.classList.remove('theme-tet');
+  }, [tet]);
 
   return (
     <main id="main" className="w-full bg-canvas">

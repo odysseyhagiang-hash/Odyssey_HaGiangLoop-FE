@@ -1,0 +1,257 @@
+/* ============================================================
+   Odyssey Ha Giang — Giao diện Tết (trang chủ)
+   Bật/tắt trong CRM → Settings. Lớp .theme-tet được gắn lên <html>
+   chỉ khi theme bật VÀ đang ở trang "/", nên mọi rule dưới đây đều
+   nằm trong .theme-tet để không ảnh hưởng trang khác.
+   Ảnh: public/tet/*.webp
+   ============================================================ */
+
+.theme-tet main {
+  overflow-x: clip;
+}
+
+/* 1. Header — gradient tối ở đầu trang để chữ trắng đọc rõ trên đèn lồng/hoa */
+.theme-tet header.tet-hdr-top {
+  background: linear-gradient(180deg, rgba(4, 24, 17, 0.58) 0%, rgba(4, 24, 17, 0.16) 72%, rgba(4, 24, 17, 0) 100%);
+  box-shadow: none;
+}
+
+/* Shared ornament defaults */
+.theme-tet .tet-orn {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Section overflow so boughs/clouds overlap the section borders */
+.theme-tet .tet-hero-section,
+.theme-tet .tet-tours-section,
+.theme-tet .tet-video-section,
+.theme-tet .tet-why-section,
+.theme-tet .tet-dest-section,
+.theme-tet .tet-reviews-section,
+.theme-tet .tet-gallery-section,
+.theme-tet .tet-faq-section {
+  position: relative;
+  overflow: visible !important;
+}
+
+.theme-tet footer.tet-footer {
+  position: relative;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+/* 2. Hero */
+.theme-tet .tet-hero-lantern-l1 { left: 0.6%; top: 0; width: clamp(46px, 5vw, 74px); z-index: 35; }
+.theme-tet .tet-hero-lantern-l2 { left: 4.8%; top: 0; width: clamp(40px, 4.2vw, 62px); z-index: 35; }
+.theme-tet .tet-hero-lantern-r1 { right: 5%; top: 0; width: clamp(40px, 4.2vw, 62px); z-index: 35; }
+.theme-tet .tet-hero-lantern-r2 { right: 0.6%; top: 0; width: clamp(46px, 5vw, 74px); z-index: 35; }
+.theme-tet .tet-hero-peach-tr { right: -6px; top: -6px; width: clamp(175px, 21vw, 305px); z-index: 30; }
+.theme-tet .tet-hero-peach-bl { left: -0.5%; bottom: -46px; width: clamp(210px, 31vw, 455px); z-index: 40; }
+.theme-tet .tet-hero-cloud-c { right: 24%; bottom: -26px; width: clamp(130px, 15.5vw, 225px); z-index: 32; }
+.theme-tet .tet-hero-cloud-r { right: 12%; bottom: 26px; width: clamp(85px, 10vw, 145px); z-index: 28; opacity: 0.9; transform: scaleX(-1); }
+.theme-tet .tet-hero-wealth-br { right: 1%; bottom: -46px; width: clamp(195px, 25vw, 365px); z-index: 40; }
+
+/* 3. Our Tours */
+.theme-tet .tet-tours-mai-tr { right: -0.5%; top: 56px; width: clamp(200px, 26vw, 385px); z-index: 25; }
+.theme-tet .tet-tours-lantern-1 { right: 16%; top: 108px; width: clamp(44px, 5vw, 72px); z-index: 24; }
+.theme-tet .tet-tours-lantern-2 { right: 11.5%; top: 146px; width: clamp(40px, 4.4vw, 64px); z-index: 24; }
+.theme-tet .tet-tours-peach-l { left: -0.5%; top: 16%; width: clamp(140px, 17vw, 245px); z-index: 15; }
+.theme-tet .tet-tours-cyl-l { left: 0.3%; top: 20.5%; width: clamp(66px, 7.8vw, 114px); z-index: 25; }
+.theme-tet .tet-tours-cyl-r { right: 0.3%; top: 19.5%; width: clamp(66px, 7.8vw, 114px); z-index: 25; transform: scaleX(-1); }
+
+.theme-tet .tet-tour-card-wrap { position: relative; }
+
+.theme-tet .tet-card-frame-13 {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 22;
+  border: 34px solid transparent;
+  border-image-source: url("/tet/13.webp");
+  border-image-slice: 175;
+  border-image-repeat: stretch;
+  border-radius: 1.75rem;
+}
+
+.theme-tet .tet-tour-cluster-14 { right: -10px; bottom: -10px; width: clamp(86px, 9.5vw, 132px); z-index: 25; }
+.theme-tet .tet-tour-cluster-15 { right: -12px; bottom: -12px; width: clamp(92px, 10vw, 142px); z-index: 25; }
+
+/* 4. Video intro */
+.theme-tet .tet-video-mai-tl { left: 0; top: 1.25rem; width: clamp(160px, 22vw, 330px); z-index: 20; }
+.theme-tet .tet-video-peach-tr { right: 0; top: 0.5rem; width: clamp(160px, 22vw, 330px); z-index: 20; }
+.theme-tet .tet-video-cloud-l { left: -1.5%; top: 43%; width: clamp(110px, 13vw, 190px); z-index: 20; }
+.theme-tet .tet-video-peach-bl { left: -0.5%; bottom: -64px; width: clamp(185px, 24.5vw, 360px); z-index: 30; }
+.theme-tet .tet-video-cloud-br { right: 0.5%; bottom: -44px; width: clamp(135px, 16vw, 235px); z-index: 30; }
+
+.theme-tet .tet-video-frame-wrap { position: relative; }
+
+.theme-tet .tet-video-frame-18 {
+  position: absolute;
+  inset: -14px;
+  pointer-events: none;
+  z-index: 25;
+  border: 42px solid transparent;
+  border-image-source: url("/tet/18.webp");
+  border-image-slice: 190;
+  border-image-repeat: stretch;
+}
+
+/* 5. Why travel with us */
+.theme-tet .tet-why-cloud-tr { right: 1.5%; top: 18%; width: clamp(120px, 14vw, 200px); z-index: 5; opacity: 0.92; }
+.theme-tet .tet-why-cloud-bl { left: -1.5%; bottom: -30px; width: clamp(125px, 14.5vw, 210px); z-index: 20; transform: scaleX(-1); }
+
+/* Floating petals (21) */
+.theme-tet .tet-petals-overlay { left: 0; top: 0; width: 100%; opacity: 0.85; z-index: 6; }
+
+/* 6. Featured destinations */
+.theme-tet .tet-dest-grid { row-gap: 5.25rem !important; }
+.theme-tet .tet-dest-card-wrap { position: relative; }
+.theme-tet .tet-dest-card-wrap > article { min-height: 450px; height: 100%; }
+
+.theme-tet .tet-card-frame-23 {
+  position: absolute;
+  inset: 8px;
+  pointer-events: none;
+  z-index: 20;
+  border: 30px solid transparent;
+  border-image-source: url("/tet/23.webp");
+  border-image-slice: 145;
+  border-image-repeat: stretch;
+  border-radius: 1.4rem;
+}
+
+.theme-tet .tet-dest-garland-l { left: -10px; bottom: -48px; width: clamp(76px, 8.2vw, 114px); z-index: 25; }
+.theme-tet .tet-dest-garland-c { left: 50%; transform: translateX(-50%); bottom: -68px; width: clamp(23px, 2.3vw, 32px); z-index: 26; }
+.theme-tet .tet-dest-garland-r { right: -10px; bottom: -48px; width: clamp(76px, 8.2vw, 114px); z-index: 25; }
+
+/* 7. Reviews */
+.theme-tet .tet-reviews-swag-l { left: 0; top: 1rem; width: clamp(150px, 21vw, 305px); z-index: 15; }
+.theme-tet .tet-reviews-swag-r { right: 0; top: 1rem; width: clamp(150px, 21vw, 305px); z-index: 15; }
+
+/* 8. Gallery — khung đỏ/vàng + góc + medallion */
+.theme-tet .tet-gallery-frame-wrap {
+  position: relative;
+  margin-top: 3.5rem;
+  padding: 14px;
+  border: 2px solid #b91c1c;
+  outline: 1.5px solid #d4af37;
+  outline-offset: 4px;
+  border-radius: 0.5rem;
+}
+.theme-tet .tet-gallery-frame-wrap > .grid { margin-top: 0 !important; position: relative; }
+
+.theme-tet .tet-gal-corner-tl { left: -30px; top: -18px; width: clamp(54px, 5.2vw, 76px); z-index: 28; }
+.theme-tet .tet-gal-corner-tr { right: -30px; top: -18px; width: clamp(54px, 5.2vw, 76px); z-index: 28; }
+.theme-tet .tet-gal-corner-bl { left: -28px; bottom: -52px; width: clamp(50px, 4.8vw, 70px); z-index: 28; }
+.theme-tet .tet-gal-corner-br { right: -28px; bottom: -52px; width: clamp(50px, 4.8vw, 70px); z-index: 28; }
+.theme-tet .tet-gal-medallion { width: clamp(36px, 3.4vw, 50px); z-index: 27; transform: translate(-50%, -50%); }
+
+/* 9. FAQ — nền đỏ son + dải hoa đào/đèn lồng (30) */
+.theme-tet .tet-faq-section {
+  background: linear-gradient(180deg, #68090c 0%, #4d0609 62%, #310406 100%) !important;
+  color: #ffffff;
+  padding-top: 12.5rem !important;
+  padding-bottom: 8.5rem !important;
+}
+.theme-tet .tet-faq-section::before { display: none !important; }
+.theme-tet .tet-faq-garland { left: 0; top: -8px; width: 100%; z-index: 20; }
+
+.theme-tet .tet-faq-section h2,
+.theme-tet .tet-faq-section h2 * { color: #ffffff !important; }
+.theme-tet .tet-faq-section h2 span,
+.theme-tet .tet-faq-section .text-forest-500 { color: #f4ce74 !important; }
+.theme-tet .tet-faq-section .text-ink,
+.theme-tet .tet-faq-section .text-ink-soft { color: rgba(255, 255, 255, 0.88) !important; }
+.theme-tet .tet-faq-section .marker\:text-forest-500 *::marker { color: #f4ce74; }
+
+.theme-tet .tet-faq-section button[aria-controls^="panel-"],
+.theme-tet .tet-faq-section button[aria-controls^="panel-"] span { color: #ffffff !important; }
+.theme-tet .tet-faq-section button[aria-controls^="panel-"]:hover,
+.theme-tet .tet-faq-section button[aria-controls^="panel-"]:hover span { color: #f4ce74 !important; }
+.theme-tet .tet-faq-section button[aria-controls^="panel-"] svg { color: #f4ce74 !important; }
+.theme-tet .tet-faq-section button[aria-controls^="panel-"] span[aria-hidden="true"] { border-color: rgba(244, 206, 116, 0.45) !important; }
+.theme-tet .tet-faq-section button[aria-controls^="panel-"] span.bg-forest-500 { background-color: #f4ce74 !important; border-color: #f4ce74 !important; }
+.theme-tet .tet-faq-section button[aria-controls^="panel-"] span.bg-forest-500 svg { color: #4d0609 !important; }
+
+.theme-tet .tet-faq-section [id^="panel-"],
+.theme-tet .tet-faq-section [id^="panel-"] * { color: rgba(255, 255, 255, 0.88) !important; }
+
+.theme-tet .tet-faq-section .border-ink\/10,
+.theme-tet .tet-faq-section .divide-ink\/10 > * { border-color: rgba(255, 255, 255, 0.18) !important; }
+
+.theme-tet .tet-faq-section a {
+  border-color: rgba(244, 206, 116, 0.45) !important;
+  color: #ffffff !important;
+}
+.theme-tet .tet-faq-section a[href*="faq"] { background-color: rgba(255, 255, 255, 0.14) !important; }
+.theme-tet .tet-faq-section a:hover { background-color: rgba(244, 206, 116, 0.22) !important; }
+
+/* 10. Footer — viền hoa mai + đèn lồng (31) */
+.theme-tet footer.tet-footer { border-top: 1px solid rgba(244, 206, 116, 0.45) !important; }
+.theme-tet footer.tet-footer > div:first-of-type { padding-top: 8.5rem !important; }
+.theme-tet .tet-footer-border-l { left: 0; top: -138px; width: clamp(240px, 38vw, 550px); z-index: 25; }
+.theme-tet .tet-footer-border-r { right: 0; top: -138px; width: clamp(240px, 38vw, 550px); z-index: 25; }
+
+/* ============================================================
+   Mobile (< 768px)
+   ============================================================ */
+@media (max-width: 767px) {
+  .theme-tet .tet-hero-lantern-l2,
+  .theme-tet .tet-hero-lantern-r1,
+  .theme-tet .tet-hero-cloud-r,
+  .theme-tet .tet-tours-cyl-l,
+  .theme-tet .tet-tours-cyl-r,
+  .theme-tet .tet-tours-peach-l,
+  .theme-tet .tet-tours-lantern-1,
+  .theme-tet .tet-tours-lantern-2,
+  .theme-tet .tet-reviews-swag-l,
+  .theme-tet .tet-reviews-swag-r,
+  .theme-tet .tet-why-cloud-tr,
+  .theme-tet .tet-why-cloud-bl,
+  .theme-tet .tet-video-cloud-l,
+  .theme-tet .tet-gal-medallion {
+    display: none !important;
+  }
+
+  .theme-tet .tet-hero-lantern-l1 { width: 42px; left: 2px; }
+  .theme-tet .tet-hero-lantern-r2 { width: 42px; right: 2px; }
+  .theme-tet .tet-hero-peach-tr { width: 135px; opacity: 0.9; }
+  .theme-tet .tet-hero-peach-bl { width: 175px; bottom: -42px; }
+  .theme-tet .tet-hero-wealth-br { width: 165px; bottom: -42px; }
+  .theme-tet .tet-hero-cloud-c { width: 105px; right: 26%; bottom: -24px; }
+
+  /* z-index < nội dung (z-10) để cành mai không che tiêu đề trên màn nhỏ */
+  .theme-tet .tet-tours-mai-tr { width: 160px; top: 14px; z-index: 5; opacity: 0.9; }
+  .theme-tet .tet-card-frame-13 { border-width: 24px; }
+  .theme-tet .tet-tour-cluster-14,
+  .theme-tet .tet-tour-cluster-15 { width: 80px; right: -8px; bottom: -8px; }
+
+  .theme-tet .tet-video-mai-tl,
+  .theme-tet .tet-video-peach-tr { width: 125px; top: 4px; }
+  .theme-tet .tet-video-frame-18 { inset: -8px; border-width: 24px; }
+  .theme-tet .tet-video-peach-bl { width: 155px; bottom: -42px; }
+  .theme-tet .tet-video-cloud-br { width: 115px; bottom: -28px; }
+
+  .theme-tet .tet-dest-grid { row-gap: 4.25rem !important; }
+  .theme-tet .tet-dest-card-wrap > article { min-height: 380px; }
+  .theme-tet .tet-card-frame-23 { border-width: 22px; inset: 6px; }
+  .theme-tet .tet-dest-garland-l,
+  .theme-tet .tet-dest-garland-r { width: 70px; bottom: -40px; }
+  .theme-tet .tet-dest-garland-c { width: 22px; bottom: -52px; }
+
+  .theme-tet .tet-gallery-frame-wrap { padding: 8px; }
+  .theme-tet .tet-gal-corner-tl { width: 42px; left: -14px; top: -10px; }
+  .theme-tet .tet-gal-corner-tr { width: 42px; right: -14px; top: -10px; }
+  .theme-tet .tet-gal-corner-bl { width: 40px; left: -14px; bottom: -34px; }
+  .theme-tet .tet-gal-corner-br { width: 40px; right: -14px; bottom: -34px; }
+
+  .theme-tet .tet-faq-section { padding-top: 6rem !important; padding-bottom: 5rem !important; }
+  .theme-tet footer.tet-footer > div:first-of-type { padding-top: 5.25rem !important; }
+  .theme-tet .tet-footer-border-l,
+  .theme-tet .tet-footer-border-r { width: 48vw; top: -66px; }
+}

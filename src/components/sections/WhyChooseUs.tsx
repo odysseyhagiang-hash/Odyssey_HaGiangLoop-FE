@@ -10,6 +10,8 @@ import {
 import { features } from "../../lib/data";
 import { Stagger, staggerItem } from "../ui/Reveal";
 import { Container, Section, SectionHeading } from "../ui/Section";
+import { useTetTheme } from "../../hooks/useSiteSettings";
+import { TetOrnaments } from "../tet/TetOrnaments";
 const iconMap: Record<string, any> = {
   compass: CompassIcon,
   users: UsersIcon,
@@ -19,10 +21,12 @@ const iconMap: Record<string, any> = {
   calendar: CalendarCheckIcon,
 };
 export function WhyChooseUs() {
+  const tet = useTetTheme();
   return (
     <Section
       tone="transparent"
       aria-labelledby="why-title"
+      className={tet ? "tet-why-section" : undefined}
     >
       <Container>
         <SectionHeading
@@ -60,6 +64,7 @@ export function WhyChooseUs() {
           })}
         </Stagger>
       </Container>
+      {tet && <TetOrnaments group="why" />}
     </Section>
   );
 }

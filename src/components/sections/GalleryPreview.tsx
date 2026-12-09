@@ -4,6 +4,8 @@ import { LazyImage } from '../ui/LazyImage';
 import { Button } from '../ui/Button';
 import { Stagger, staggerItem } from '../ui/Reveal';
 import { Container, Section, SectionHeading } from '../ui/Section';
+import { useTetTheme } from '../../hooks/useSiteSettings';
+import { TetOrnaments } from '../tet/TetOrnaments';
 
 const spans: Record<string, string> = {
   wide: 'sm:col-span-2 aspect-[16/10]',
@@ -15,11 +17,13 @@ export function GalleryPreview() {
   // First 8 photos, plus a tall filler (g34) for the empty right column (rows 3-4)
   const filler = gallery.find((item) => item.id === 'g34');
   const preview = filler ? [...gallery.slice(0, 8), filler] : gallery.slice(0, 8);
+  const tet = useTetTheme();
 
   return (
     <Section
       tone="transparent"
       aria-labelledby="gallery-title"
+      className={tet ? 'tet-gallery-section' : undefined}
       style={{
         backgroundColor: '#fefdf7',
         backgroundImage: "url('/backgrounds_section/background-GalleryPreview.webp')",
@@ -45,6 +49,7 @@ export function GalleryPreview() {
           } />
 
 
+        <div className={tet ? 'tet-gallery-frame-wrap' : 'contents'}>
         <Stagger className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {preview.map((item, index) => {
             let gridClass = '';
@@ -72,8 +77,11 @@ export function GalleryPreview() {
               </motion.figure>
             );
           })}
+          {tet && <TetOrnaments group="galleryGrid" />}
         </Stagger>
+        </div>
       </Container>
+      {tet && <TetOrnaments group="gallery" />}
     </Section>);
 
 }

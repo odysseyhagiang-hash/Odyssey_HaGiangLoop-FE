@@ -48,6 +48,35 @@ export async function fetchReviewStats(): Promise<ReviewStats | null> {
   }
 }
 
+// ─── Site settings (theme toggles, admin-controlled) ─────────────────────────
+
+export interface SiteSettings {
+  tetThemeEnabled: boolean;
+}
+
+export async function apiGetSiteSettings(): Promise<SiteSettings | null> {
+  try {
+    const res = await fetch(`${getApiBase()}/settings`, { cache: 'no-store' });
+    if (!res.ok) return null;
+    const json = await res.json();
+    if (typeof json?.data?.tetThemeEnabled !== 'boolean') return null;
+    return { tetThemeEnabled: json.data.tetThemeEnabled };
+  } catch {
+    return null;
+  }
+}
+
+export async function apiUpdateSiteSettings(patch: SiteSettings): Promise<SiteSettings> {
+  const res = await fetch(`${getApiBase()}/settings`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify({ tetThemeEnabled: Boolean(patch.tetThemeEnabled) }),
+  });
+  const json = await confirmedResponse(res);
+  return { tetThemeEnabled: Boolean(json.data?.tetThemeEnabled) };
+}
+
 // ─── Auth API ─────────────────────────────────────────────────────────────────
 
 export async function apiLogin(

@@ -12,6 +12,9 @@ import { VideoBackground } from "../ui/VideoBackground";
 import { Button } from "../ui/Button";
 import { Container } from "../ui/Section";
 import { SectionDivider } from "../ui/SectionDivider";
+import { cn } from "../../lib/utils";
+import { useTetTheme } from "../../hooks/useSiteSettings";
+import { TetOrnaments } from "../tet/TetOrnaments";
 import { formatRating, formatReviewCount, useReviewStats } from "../../hooks/useReviewStats";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -39,6 +42,7 @@ function MotorbikeIcon() {
 
 export function Hero() {
   const reviewStats = useReviewStats();
+  const tet = useTetTheme();
   const reviewBadges = [
     { label: "Google", rating: formatRating(reviewStats.google.rating), count: `${formatReviewCount(reviewStats.google.count)}+`, href: GOOGLE_MAPS_URL },
     { label: "TripAdvisor", rating: formatRating(reviewStats.tripadvisor.rating), count: `${formatReviewCount(reviewStats.tripadvisor.count)}+`, href: TA_PAGE_URL },
@@ -77,7 +81,7 @@ export function Hero() {
   }, [reduceMotion]);
 
   return (
-    <section className="relative isolate z-10 flex min-h-[100svh] w-full flex-col justify-between overflow-hidden">
+    <section className={cn("relative isolate z-10 flex min-h-[100svh] w-full flex-col justify-between overflow-hidden", tet && "tet-hero-section")}>
       <div className="absolute inset-0 -z-20 overflow-hidden">
         <motion.div className="h-full w-full scale-105">
           <VideoBackground
@@ -256,6 +260,7 @@ export function Hero() {
         </motion.div>
       </div>
       <SectionDivider variant="mist" toColor="#FAFAF8" />
+      {tet && <TetOrnaments group="hero" eager />}
     </section>
   );
 }

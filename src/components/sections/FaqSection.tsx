@@ -3,12 +3,15 @@ import { Accordion } from '../ui/Accordion';
 import { Button } from '../ui/Button';
 import { Reveal } from '../ui/Reveal';
 import { Container, Section } from '../ui/Section';
+import { useTetTheme } from '../../hooks/useSiteSettings';
+import { TetOrnaments } from '../tet/TetOrnaments';
 
 export function FaqSection() {
   const preview = faqs.slice(0, 5);
+  const tet = useTetTheme();
 
   return (
-    <Section tone="parchment" aria-labelledby="faq-title">
+    <Section tone="parchment" aria-labelledby="faq-title" className={tet ? 'tet-faq-section' : undefined}>
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <Reveal>
@@ -34,6 +37,7 @@ export function FaqSection() {
           </Reveal>
         </div>
       </Container>
+      {tet && <TetOrnaments group="faq" />}
     </Section>);
 
 }
