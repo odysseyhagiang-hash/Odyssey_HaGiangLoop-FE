@@ -153,9 +153,9 @@
 
 /* 9. FAQ — nền đỏ son + dải hoa 30 gồm 3 vùng ảnh riêng:
    vung_1_ben_trai (534×669), vung_2_trung_tam (1004×393), vung_3_ben_phai (533×666).
-   Mỗi vùng là một cụm hoàn chỉnh: trái sát mép trái, phải sát mép phải, giữa ở chính giữa.
-   Cả 3 LUÔN cùng một tỉ lệ (= bề rộng section / 2400) nên tỉ lệ giữa chúng không đổi
-   ở mọi khổ màn hình.
+   3 vùng ghép SÁT nhau, phủ kín bề ngang: tổng bề rộng 534 + 1004 + 533 = 2071
+   = 100% section. Cả 3 LUÔN cùng một tỉ lệ (= bề rộng section / 2071) nên tỉ lệ
+   giữa chúng không đổi và không có khoảng trống ở mọi khổ màn hình.
    --faq-garland-top: dời cả dải hoa xuống (= 48px theo tỉ lệ ảnh).
    padding-top = độ dời + đáy thân đèn lồng lớn hai bên (hàng 524) + 24px,
    để chữ luôn bắt đầu dưới đèn lồng. */
@@ -163,7 +163,7 @@
   --faq-garland-top: calc(100vw * 48 / 2400);
   background: linear-gradient(180deg, #68090c 0%, #4d0609 62%, #310406 100%) !important;
   color: #ffffff;
-  padding-top: calc(var(--faq-garland-top) + 100vw * 524 / 2400 + 24px) !important;
+  padding-top: calc(var(--faq-garland-top) + 100vw * 524 / 2071 + 24px) !important;
   padding-bottom: 8.5rem !important;
 }
 .theme-tet .tet-faq-section::before { display: none !important; }
@@ -174,15 +174,15 @@
   top: var(--faq-garland-top);
   z-index: 20;
 }
-.theme-tet .tet-faq-garland-l { left: 0; width: calc(534 / 2400 * 100%); }
-.theme-tet .tet-faq-garland-c { left: 50%; transform: translateX(-50%); width: calc(1004 / 2400 * 100%); }
-.theme-tet .tet-faq-garland-r { right: 0; width: calc(533 / 2400 * 100%); }
+.theme-tet .tet-faq-garland-l { left: 0; width: calc(534 / 2071 * 100%); }
+.theme-tet .tet-faq-garland-c { left: calc(534 / 2071 * 100%); width: calc(1004 / 2071 * 100%); }
+.theme-tet .tet-faq-garland-r { right: 0; width: calc(533 / 2071 * 100%); }
 
-/* 768–1279px: lề chữ hẹp nên tua đèn lồng (đến hàng 656) chạm vùng chữ →
+/* Dưới 1440px: lề chữ hẹp nên tua đèn lồng (đến hàng 656) chạm vùng chữ →
    chữ bắt đầu dưới đáy tua thay vì đáy thân đèn. */
-@media (min-width: 768px) and (max-width: 1279px) {
+@media (max-width: 1439px) {
   .theme-tet .tet-faq-section {
-    padding-top: calc(var(--faq-garland-top) + 100vw * 656 / 2400 + 16px) !important;
+    padding-top: calc(var(--faq-garland-top) + 100vw * 656 / 2071 + 16px) !important;
   }
 }
 
