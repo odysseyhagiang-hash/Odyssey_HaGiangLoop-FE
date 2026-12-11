@@ -151,34 +151,40 @@
 .theme-tet .tet-gal-corner-br { right: -28px; bottom: -52px; width: clamp(50px, 4.8vw, 70px); z-index: 28; }
 .theme-tet .tet-gal-medallion { width: clamp(36px, 3.4vw, 50px); z-index: 27; transform: translate(-50%, -50%); }
 
-/* 9. FAQ — nền đỏ son + dải hoa đào/đèn lồng 30, chia 3 vùng (trái / giữa / phải)
-   Cắt từ ảnh 2400px: trái 0–761, giữa 761–1644, phải 1644–2400.
-   Cả 3 phần LUÔN cùng một tỉ lệ (= bề rộng section / 2400) và đặt sát nhau,
-   nên ở mọi khổ màn hình chúng ghép liền đúng như ảnh gốc.
-   --faq-garland-top: dời cả dải hoa xuống (= 48px của ảnh gốc, theo cùng tỉ lệ).
-   padding-top = độ dời + đáy thân đèn lồng lớn hai bên (hàng 545/690) + 24px,
-   để chữ luôn bắt đầu dưới đèn lồng (tua đèn chỉ là sợi mảnh nằm ngoài lề chữ). */
+/* 9. FAQ — nền đỏ son + dải hoa 30 gồm 3 vùng ảnh riêng:
+   vung_1_ben_trai (534×669), vung_2_trung_tam (1004×393), vung_3_ben_phai (533×666).
+   Mỗi vùng là một cụm hoàn chỉnh: trái sát mép trái, phải sát mép phải, giữa ở chính giữa.
+   Cả 3 LUÔN cùng một tỉ lệ (= bề rộng section / 2400) nên tỉ lệ giữa chúng không đổi
+   ở mọi khổ màn hình.
+   --faq-garland-top: dời cả dải hoa xuống (= 48px theo tỉ lệ ảnh).
+   padding-top = độ dời + đáy thân đèn lồng lớn hai bên (hàng 524) + 24px,
+   để chữ luôn bắt đầu dưới đèn lồng. */
 .theme-tet .tet-faq-section {
   --faq-garland-top: calc(100vw * 48 / 2400);
   background: linear-gradient(180deg, #68090c 0%, #4d0609 62%, #310406 100%) !important;
   color: #ffffff;
-  padding-top: calc(var(--faq-garland-top) + 100vw * 545 / 2400 + 24px) !important;
+  padding-top: calc(var(--faq-garland-top) + 100vw * 524 / 2400 + 24px) !important;
   padding-bottom: 8.5rem !important;
 }
 .theme-tet .tet-faq-section::before { display: none !important; }
 
-/* Mép trên ảnh có hoa bị cắt phẳng → làm mờ dần ~40px (theo tỉ lệ) để hoà vào nền đỏ. */
 .theme-tet .tet-faq-garland-l,
 .theme-tet .tet-faq-garland-c,
 .theme-tet .tet-faq-garland-r {
   top: var(--faq-garland-top);
   z-index: 20;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 calc(100vw * 40 / 2400));
-  mask-image: linear-gradient(to bottom, transparent 0, #000 calc(100vw * 40 / 2400));
 }
-.theme-tet .tet-faq-garland-l { left: 0; width: calc(761 / 2400 * 100%); }
-.theme-tet .tet-faq-garland-c { left: calc(761 / 2400 * 100%); width: calc(883 / 2400 * 100%); }
-.theme-tet .tet-faq-garland-r { right: 0; width: calc(756 / 2400 * 100%); }
+.theme-tet .tet-faq-garland-l { left: 0; width: calc(534 / 2400 * 100%); }
+.theme-tet .tet-faq-garland-c { left: 50%; transform: translateX(-50%); width: calc(1004 / 2400 * 100%); }
+.theme-tet .tet-faq-garland-r { right: 0; width: calc(533 / 2400 * 100%); }
+
+/* 768–1279px: lề chữ hẹp nên tua đèn lồng (đến hàng 656) chạm vùng chữ →
+   chữ bắt đầu dưới đáy tua thay vì đáy thân đèn. */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .theme-tet .tet-faq-section {
+    padding-top: calc(var(--faq-garland-top) + 100vw * 656 / 2400 + 16px) !important;
+  }
+}
 
 .theme-tet .tet-faq-section h2,
 .theme-tet .tet-faq-section h2 * { color: #ffffff !important; }
