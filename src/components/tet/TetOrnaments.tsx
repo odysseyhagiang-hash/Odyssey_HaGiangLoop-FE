@@ -75,7 +75,12 @@ export const TET_ORNAMENTS = {
         }))
     ),
   ],
-  faq: [{ src: tet('30'), className: 'tet-faq-garland' }],
+  // Dải hoa 30 gồm 3 vùng ảnh riêng, cùng một tỉ lệ (xem tet.css mục 9)
+  faq: [
+    { src: tet('vung_1_ben_trai'), className: 'tet-faq-garland-l' },
+    { src: tet('vung_2_trung_tam'), className: 'tet-faq-garland-c' },
+    { src: tet('vung_3_ben_phai'), className: 'tet-faq-garland-r' },
+  ],
   footer: [
     { src: tet('31_left'), className: 'tet-footer-border-l' },
     { src: tet('31_right'), className: 'tet-footer-border-r' },

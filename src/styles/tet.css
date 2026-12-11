@@ -151,16 +151,39 @@
 .theme-tet .tet-gal-corner-br { right: -28px; bottom: -52px; width: clamp(50px, 4.8vw, 70px); z-index: 28; }
 .theme-tet .tet-gal-medallion { width: clamp(36px, 3.4vw, 50px); z-index: 27; transform: translate(-50%, -50%); }
 
-/* 9. FAQ — nền đỏ son + dải hoa đào/đèn lồng (30) */
+/* 9. FAQ — nền đỏ son + dải hoa 30 gồm 3 vùng ảnh riêng, đặt theo đúng bố cục
+   của ảnh 30 gốc (khổ 2400). Vị trí/tỉ lệ dò bằng cách khớp ảnh với 30.png:
+   - vung_1_ben_trai, vung_3_ben_phai: rộng 573/2400, sát mép trái/phải.
+   - vung_2_trung_tam: rộng 1157/2400, ở chính giữa.
+   Mọi kích thước tính theo bề rộng section nên tỉ lệ giữ nguyên ở mọi khổ.
+   Dải hoa sát mép trên section (top: 0).
+   padding-top ≈ đáy cụm giữa (360/2400) + một chút: chữ nằm dưới quạt và đèn lồng
+   giữa; đèn lồng lớn hai bên (thân 344–518, tua đến 629) được phép đè chữ một ít. */
 .theme-tet .tet-faq-section {
   background: linear-gradient(180deg, #68090c 0%, #4d0609 62%, #310406 100%) !important;
   color: #ffffff;
-  padding-top: 12.5rem !important;
+  padding-top: calc(100vw * 390 / 2400 + 16px) !important;
   padding-bottom: 8.5rem !important;
 }
 .theme-tet .tet-faq-section::before { display: none !important; }
-/* top: 0 — mép trên ảnh bị cắt phẳng, phải trùng mép nền đỏ để không lòi lên phần Gallery */
-.theme-tet .tet-faq-garland { left: 0; top: 0; width: 100%; z-index: 20; }
+
+.theme-tet .tet-faq-garland-l,
+.theme-tet .tet-faq-garland-c,
+.theme-tet .tet-faq-garland-r {
+  top: 0;
+  z-index: 20;
+}
+.theme-tet .tet-faq-garland-l { left: 0; width: calc(573 / 2400 * 100%); }
+.theme-tet .tet-faq-garland-c { left: 50%; transform: translateX(-50%); width: calc(1157 / 2400 * 100%); }
+.theme-tet .tet-faq-garland-r { right: 0; width: calc(573 / 2400 * 100%); }
+
+/* 768–1439px: lề chữ hẹp nên đèn lồng lớn hai bên rơi vào cột chữ →
+   đẩy chữ xuống thêm để đèn chỉ đè nhẹ lên dòng "Good to know". */
+@media (min-width: 768px) and (max-width: 1439px) {
+  .theme-tet .tet-faq-section {
+    padding-top: calc(100vw * 470 / 2400 + 16px) !important;
+  }
+}
 
 .theme-tet .tet-faq-section h2,
 .theme-tet .tet-faq-section h2 * { color: #ffffff !important; }
@@ -251,7 +274,7 @@
   .theme-tet .tet-gal-corner-bl { width: 40px; left: -14px; bottom: -34px; }
   .theme-tet .tet-gal-corner-br { width: 40px; right: -14px; bottom: -34px; }
 
-  .theme-tet .tet-faq-section { padding-top: 6rem !important; padding-bottom: 5rem !important; }
+  .theme-tet .tet-faq-section { padding-bottom: 5rem !important; }
   .theme-tet footer.tet-footer > div:first-of-type { padding-top: 5.25rem !important; }
   .theme-tet .tet-footer-border-l,
   .theme-tet .tet-footer-border-r { width: 48vw; top: -66px; }
