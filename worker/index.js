@@ -11,10 +11,10 @@ async function initialSeo(canonical, ctx) {
   const slug = pathname.match(/^\/blog\/([a-zA-Z0-9_-]+)$/)?.[1];
   if (!slug && !listing) return pageSeo(canonical);
 
-  const key = canonical + '?public-page-seo-v2';
+  const key = canonical + '?public-page-seo-v3';
   const cache = caches.default;
   const cached = await cache.match(key).catch(() => undefined);
-  if (cached && Date.now() - Number(cached.headers.get('X-Saved-At')) < 180_000) {
+  if (listing && cached && Date.now() - Number(cached.headers.get('X-Saved-At')) < 180_000) {
     return cached.json();
   }
 
@@ -34,6 +34,8 @@ async function initialSeo(canonical, ctx) {
       seo = pageSeo(canonical, undefined, [...new Set(slugs)].slice(0, 100));
     } else {
       const { data } = await response.json();
+      if (data?.status === 'published' && data.slug !== slug && data.aliases?.includes(slug) &&
+        /^[a-zA-Z0-9_-]+$/.test(data.slug)) return { redirectSlug: data.slug };
       if (data?.status !== 'published' || data.slug !== slug || !data.title?.trim()) return undefined;
       seo = pageSeo(canonical, { ...data, cover: data.thumbnail?.url || data.cover,
         publishedAt: data.publishedAt || data.createdAt });
@@ -68,7 +70,13 @@ export default {
       !response.headers.get('Content-Type')?.toLowerCase().includes('text/html')) return response;
 
     const canonical = canonicalUrl(request.url);
-    const seo = request.method === 'GET' ? await initialSeo(canonical, ctx) : undefined;
+    const seo = request.method === 'GET' || new URL(canonical).pathname.startsWith('/blog/')
+      ? await initialSeo(canonical, ctx) : undefined;
+    if (seo?.redirectSlug) {
+      const target = new URL('/blog/' + seo.redirectSlug, canonical);
+      target.search = new URL(request.url).search;
+      return new Response(null, { status: 301, headers: { Location: target.href, 'Cache-Control': 'no-store' } });
+    }
     const title = seo?.title;
     const html = new Response(response.body, response);
     html.headers.delete('ETag');
