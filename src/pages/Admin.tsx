@@ -48,7 +48,7 @@ import {
   apiGetPosts, apiSavePost, apiDeletePost, apiUploadBlogImage,
   apiGetContacts, apiUpdateContactStatus, apiDeleteContact,
   apiGetSubscribers, apiDeleteSubscriber,
-  apiVerifyAuth, apiLogout, apiGetPublishingConfig,
+  apiVerifyAuth, apiLogout, apiGetPublishingConfig, apiGetHistory, type ArticleVersion,
 } from '../lib/api';
 import { BlogPost } from '../lib/types';
 import { blogImageOnError, cn } from '../lib/utils';
@@ -199,6 +199,9 @@ export function Admin() {
   const [blogStatusFilter, setBlogStatusFilter] = useState('all');
   const [contactFilter, setContactFilter] = useState<'all' | 'new' | 'replied' | 'archived'>('all');
 
+  const [allowRename, setAllowRename] = useState(false);
+  const [editKind, setEditKind] = useState<'minor' | 'major'>('major');
+  const publishedPosts = postsList.filter(post => post.status === 'published');
   // Blog Editor state
   const [isBlogModalOpen, setIsBlogModalOpen] = useState(false);
   const [isSavingBlog, setIsSavingBlog] = useState(false);
@@ -425,7 +428,9 @@ export function Admin() {
   const openBlogEditor = (post: BlogPost | null) => {
     setEditorDirty(false);
     requestId.current = crypto.randomUUID();
-    setSaveStatus(post?.status || 'draft');
+    setAllowRename(!!post?.currentSlug && post.currentSlug !== post.slug);
+    setEditKind(post?.kind || 'major');
+    setSaveStatus(post?.status === 'published' ? 'draft' : post?.status || 'draft');
     setPublishTime(post?.publishAt ? new Date(new Date(post.publishAt).getTime() + 7 * 3600000).toISOString().slice(0, 16) : '');
     setSaveNotice('');
     lastSaved.current = '';
@@ -470,14 +475,20 @@ export function Admin() {
   const handleSaveBlog = async (e?: React.FormEvent, action: 'save' | 'preview' = 'save') => {
     e?.preventDefault();
     if (isSavingBlog) return;
-    const draftCopy = action === 'preview' && editingPost?.status === 'published';
-    const targetStatus = action === 'preview' && (draftCopy || saveStatus === 'published') ? 'draft' : saveStatus;
+    const targetStatus = action === 'preview' && saveStatus === 'published' ? 'draft' : saveStatus;
+    if (editingPost && editingPost.revisionNo == null) {
+      setBlogErrors({ save: 'Refresh the article list to enable versioned editing.' });
+      return;
+    }
+    const rename = allowRename && editingPost && blogForm.slug !== editingPost.currentSlug;
     const previewTab = action === 'preview' ? window.open('about:blank', '_blank') : null;
     if (previewTab) { previewTab.opener = null; previewTab.document.title = 'Saving article preview…'; }
     const errors: Record<string, string> = {};
     if (!blogForm.title.trim()) errors.title = 'Title is required';
     if (blogForm.title.trim().length > 200) errors.title = 'Title must be 200 characters or fewer';
-    if (!blogForm.slug.trim()) errors.slug = 'Slug is required';
+    if (rename && (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(blogForm.slug) || blogForm.slug.length > 200 || blogForm.slug === 'admin')) {
+      errors.slug = 'Use lowercase letters, digits and single hyphens (max 200).';
+    }
     if (!blogForm.excerpt.trim()) errors.excerpt = 'Excerpt is required';
     if (blogForm.excerpt.trim().length > 500) errors.excerpt = 'Excerpt must be 500 characters or fewer';
     if (!blogForm.body.trim()) errors.body = 'Content body is required';
@@ -497,8 +508,11 @@ export function Admin() {
     }
 
     const postData: Omit<BlogPost, 'cover'> = {
-      _id: draftCopy ? undefined : editingPost?._id,
-      updatedAt: draftCopy ? undefined : editingPost?.updatedAt,
+      _id: editingPost?._id,
+      updatedAt: editingPost?.updatedAt,
+      revisionNo: editingPost?.revisionNo,
+      kind: editingPost?.status === 'published' || editingPost?.hasPending ? editKind : undefined,
+      newSlug: editingPost && blogForm.slug !== editingPost.slug ? blogForm.slug : undefined,
       status: targetStatus,
       publishAt: targetStatus === 'scheduled' ? new Date(publishTime + '+07:00').toISOString() : null,
       clientRequestId: requestId.current,
@@ -522,7 +536,8 @@ export function Admin() {
       if (selectedFile) { setBlogForm(current => ({ ...current, cover: coverUrl })); setPreviewUrl(coverUrl); setSelectedFile(null); }
       const saved = await apiSavePost(postData, coverUrl);
       setEditingPost(saved);
-      setSaveStatus(saved.status || 'draft');
+      setAllowRename(!!saved.currentSlug && saved.currentSlug !== saved.slug);
+      setSaveStatus(saved.status === 'published' ? 'draft' : saved.status || 'draft');
       setEditorDirty(false);
       setBlogForm(current => ({ ...current, cover: saved.cover, slug: saved.slug }));
       lastSaved.current = JSON.stringify({ ...blogForm, cover: saved.cover, slug: saved.slug });
@@ -744,7 +759,7 @@ export function Admin() {
   const handleSendNewsletterClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (!selectedPostSlug || subscribersList.length === 0) return;
 
-    const post = postsList.find(p => p.slug === selectedPostSlug);
+    const post = publishedPosts.find(p => p.slug === selectedPostSlug);
     if (!post) return;
 
     // 1. Compile the luxury newsletter HTML layout
@@ -817,7 +832,7 @@ export function Admin() {
   };
 
   // Filtering
-  const filteredPosts = postsList.filter(p => (blogStatusFilter === 'all' || (p.status || 'published') === blogStatusFilter)).filter(p =>
+  const filteredPosts = postsList.filter(p => (blogStatusFilter === 'all' || (p.status || 'published') === blogStatusFilter || (blogStatusFilter === 'published' && p.hasPending))).filter(p =>
     p.title.toLowerCase().includes(blogSearch.toLowerCase()) ||
     p.excerpt.toLowerCase().includes(blogSearch.toLowerCase())
   );
@@ -1067,7 +1082,7 @@ export function Admin() {
                         />
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 text-[10px] uppercase tracking-wider font-bold text-forest-500">
-                            {post.category} · {post.readingTime} · {post.status || 'published'}{post.publishAt && ` · ${new Date(post.publishAt).toLocaleString('en-GB', { timeZone: 'Asia/Ho_Chi_Minh' })} Vietnam`}
+                            {post.category} · {post.readingTime} · {post.hasPending && 'Live + private edit · '}{post.status || 'published'}{post.publishAt && ` · ${new Date(post.publishAt).toLocaleString('en-GB', { timeZone: 'Asia/Ho_Chi_Minh' })} Vietnam`}
                           </div>
                           <h3 className="mt-2 font-display text-lg leading-snug truncate">{post.title}</h3>
                           <p className="mt-1 text-xs text-ink-muted truncate">
@@ -1083,6 +1098,7 @@ export function Admin() {
                             <Edit2Icon className="h-4 w-4" />
                           </button>
                           <button
+                            disabled={post.hasPending}
                             onClick={() => handleDeleteBlog(post.slug)}
                             className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/10 bg-white text-red-600 transition hover:bg-red-600 hover:text-white"
                             title="Delete Post"
@@ -1241,11 +1257,11 @@ export function Admin() {
                 {subscribersList.length > 0 && (
                   <button
                     onClick={() => {
-                      if (postsList.length === 0) {
+                      if (publishedPosts.length === 0) {
                         alert('Please publish at least one article first.');
                         return;
                       }
-                      setSelectedPostSlug(postsList[0].slug);
+                      setSelectedPostSlug(publishedPosts[0].slug);
                       setIsNewsletterModalOpen(true);
                     }}
                     className="flex items-center gap-2 rounded-full bg-forest-900 px-5 py-2.5 text-xs uppercase tracking-wider font-semibold text-white transition hover:bg-forest-800 self-start sm:self-center"
@@ -1341,6 +1357,16 @@ export function Admin() {
                   {saveStatus === 'scheduled' && <label className="block text-sm">Publication time (Vietnam, UTC+7)<input aria-label="Publication time Vietnam" type="datetime-local" value={publishTime} onChange={e => { setPublishTime(e.target.value); setEditorDirty(true); }} className="ml-2 rounded-lg border p-2" />{blogErrors.publishAt && <span role="alert" className="block text-red-700">{blogErrors.publishAt}</span>}</label>}
                   {!schedulerEnabled && <p className="text-xs text-ink-muted">Automatic publication is not enabled yet. You can save drafts and publish manually.</p>}
                   {saveNotice && <p role="status" className="text-sm">{saveNotice}</p>}
+                  {editingPost && (editingPost.status === 'published' || editingPost.hasPending) && <>
+                    <p className="text-sm text-forest-800 break-all">Live at /blog/{editingPost.currentSlug}. Drafts stay private until published. Publication time is shown in Vietnam time.</p>
+                    <label className="block text-sm">Update type for history
+                      <select className="ml-2 border rounded-lg p-2" value={editKind} onChange={e => { setEditKind(e.target.value as 'minor' | 'major'); setEditorDirty(true); }}>
+                        <option value="minor">Minor · spelling or layout</option>
+                        <option value="major">Major · substantive changes</option>
+                      </select>
+                    </label>
+                  </>}
+                  {editingPost?._id && <VersionHistory key={editingPost._id + '-' + editingPost.revisionNo} id={editingPost._id} />}
                   {blogErrors.save && <p role="alert" className="text-sm text-red-700">{blogErrors.save}</p>}
                 </div>
                 <div className="grid gap-5 sm:grid-cols-2">
@@ -1352,14 +1378,19 @@ export function Admin() {
                     placeholder="The Winding Roads of Ma Pi Leng"
                     onChange={e => handleBlogFormChange('title', e.target.value)}
                   />
-                  <TextField
-                    label="URL Slug"
-                    required
-                    value={blogForm.slug}
-                    error={blogErrors.slug}
-                    placeholder="winding-roads-ma-pi-leng"
-                    onChange={e => handleBlogFormChange('slug', e.target.value)}
-                  />
+                  <div className="space-y-2 text-sm min-w-0">
+                    {editingPost ? <label className="flex gap-2 items-center">
+                      <input type="checkbox" checked={allowRename} onChange={e => {
+                        setAllowRename(e.target.checked);
+                        if (!e.target.checked) handleBlogFormChange('slug', editingPost.currentSlug || editingPost.slug);
+                      }} /> Change URL
+                    </label> : <span>Suggested URL · assigned on first save</span>}
+                    {allowRename ? <>
+                      <TextField label="URL slug" required value={blogForm.slug} error={blogErrors.slug}
+                        onChange={e => handleBlogFormChange('slug', e.target.value)} />
+                      <p className="text-amber-900 text-xs">On publication, previous public URLs permanently redirect (301) to the new URL.</p>
+                    </> : <p className="break-all text-ink-soft">/blog/{blogForm.slug}</p>}
+                  </div>
                 </div>
 
                 <TextField
@@ -1663,7 +1694,7 @@ export function Admin() {
               >
                 Cancel
               </Button>
-              <Button type="button" variant="outline" disabled={isSavingBlog} onClick={() => void handleSaveBlog(undefined, 'preview')}>{editingPost?.status === 'published' ? 'Save Draft Copy & Preview' : 'Save & Preview in new tab'}</Button>
+              <Button type="button" variant="outline" disabled={isSavingBlog} onClick={() => void handleSaveBlog(undefined, 'preview')}>{saveStatus === 'scheduled' ? 'Save schedule & preview' : 'Save draft & preview'}</Button>
               <Button type="submit" form="blog-form" variant="gold" disabled={isSavingBlog}>
                 {isSavingBlog ? (
                   <span className="flex items-center gap-2">
@@ -1671,7 +1702,7 @@ export function Admin() {
                     {editingPost ? 'Saving...' : 'Publishing...'}
                   </span>
                 ) : (
-                  saveStatus === 'draft' ? 'Save Draft' : saveStatus === 'scheduled' ? 'Save Schedule' : editingPost?.status === 'published' ? 'Update Published Article' : 'Publish Article'
+                  saveStatus === 'draft' ? 'Save Draft' : saveStatus === 'scheduled' ? 'Save Schedule' : editingPost?.status === 'published' || editingPost?.hasPending ? 'Update Published Article' : 'Publish Article'
                 )}
               </Button>
             </div>
@@ -1820,7 +1851,7 @@ export function Admin() {
                 <SelectField
                   label="Select Article to Broadcast"
                   value={selectedPostSlug}
-                  options={postsList.map(post => ({
+                  options={publishedPosts.map(post => ({
                     value: post.slug,
                     label: post.title,
                   }))}
@@ -1857,7 +1888,7 @@ export function Admin() {
                   </Button>
                   <a
                     href={(() => {
-                      const post = postsList.find(p => p.slug === selectedPostSlug);
+                      const post = publishedPosts.find(p => p.slug === selectedPostSlug);
                       const bccList = subscribersList.map(s => s.email).join(',');
                       const subject = `[Odyssey Ha Giang Loop] New Article: ${post?.title || ''}`;
                       if (isMobile) {
@@ -2004,3 +2035,36 @@ export function Admin() {
   );
 }
 
+function VersionHistory({ id }: { id: string }) {
+  const [rows, setRows] = useState<ArticleVersion[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+  const [more, setMore] = useState(true);
+  const format = (value: string) => new Date(value).toLocaleString('en-GB', { timeZone: 'Asia/Ho_Chi_Minh' });
+  async function load() {
+    setBusy(true);
+    try {
+      const next = await apiGetHistory(id, rows[rows.length - 1]?.version);
+      setRows(prev => [...prev, ...next]);
+      setMessage(next.length || rows.length ? '' : 'History starts on the next save.');
+      setMore(next.length === 10 && next[9].version > 0);
+    } catch { setMessage('Could not fetch history. Try again.'); }
+    finally { setBusy(false); }
+  }
+  return <details className="text-sm" onToggle={e => {
+    if (e.currentTarget.open && !busy && !rows.length && more) void load();
+  }}>
+    <summary className="cursor-pointer font-semibold">Version history · Vietnam time</summary>
+    <div className="max-h-80 overflow-auto">
+      {rows.map(row => <details key={row.version} className="py-2 border-b">
+        <summary className="cursor-pointer break-words">v{row.version} · {row.action} · {row.kind} · {row.actor} · {format(row.savedAt)}</summary>
+        {row.releasedAt && <p>Published {format(row.releasedAt)}</p>}
+        {Object.entries(row.snapshot).map(([key, value]) => value != null && <div key={key} className="py-1">
+          <b>{key}</b><div className="whitespace-pre-wrap break-all">{typeof value === 'string' ? value : JSON.stringify(value)}</div>
+        </div>)}
+      </details>)}
+      <p role="status">{busy ? 'Loading…' : message}</p>
+      {more && !busy && <button type="button" className="underline" onClick={() => void load()}>Load versions</button>}
+    </div>
+  </details>;
+}
