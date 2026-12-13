@@ -1,4 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
+import { pageSeo } from '../lib/pageSeo';
+import type { BlogPost } from '../lib/types';
 import { brand } from '../lib/data';
 import { canonicalUrl } from '../lib/canonical';
 import { staticTitle } from '../lib/seoTitles';
@@ -12,6 +14,8 @@ export interface SeoConfig {
   disableSuffix?: boolean;
   canonical?: string;
   ready?: boolean;
+  article?: BlogPost;
+  blogItems?: BlogPost[];
 }
 
 function upsertMeta(selector: string, attr: 'name' | 'property', key: string, content: string) {
@@ -37,10 +41,32 @@ function upsertCanonical(href: string) {
 }
 
 /** Applies document title, description and Open Graph / Twitter metadata for a route. */
-export function useSeo({ title, description, image, type = 'website', disableSuffix, canonical, ready = true }: SeoConfig): void {
+export function useSeo({ title, description: fallback, article, blogItems, image, type = 'website', disableSuffix, canonical, ready = true }: SeoConfig): void {
+  const canonicalHref = canonicalUrl(canonical || window.location.href);
+  const metadata = useMemo(() => pageSeo(canonicalHref, article, blogItems?.map(item => item.slug)),
+    [canonicalHref, article, blogItems]);
+  const description = metadata?.description || fallback;
+  const json = metadata?.json;
+
+  // Changing the list of published posts must not generate a second page view.
+  useEffect(() => {
+    let script = document.head.querySelector<HTMLScriptElement>('script#page-schema');
+    if (!json) {
+      if (title) script?.remove();
+      return;
+    }
+    if (!script) {
+      script = document.createElement('script');
+      script.id = 'page-schema';
+      script.type = 'application/ld+json';
+      document.head.appendChild(script);
+    }
+    script.textContent = json;
+    return () => script?.remove();
+  }, [json, title]);
+
   useEffect(() => {
     if (!title) return;
-    const canonicalHref = canonicalUrl(canonical || window.location.href);
     const fullTitle = staticTitle(new URL(canonicalHref).pathname)
       ?? (disableSuffix ? title : `${title} · ${brand.name}`);
     document.title = fullTitle;
@@ -64,5 +90,5 @@ export function useSeo({ title, description, image, type = 'website', disableSuf
       upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonicalHref);
     }
     if (ready) trackPageView(fullTitle);
-  }, [title, description, image, type, disableSuffix, canonical, ready]);
+  }, [title, description, image, type, disableSuffix, canonicalHref, ready]);
 }

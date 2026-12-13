@@ -123,6 +123,8 @@ export interface BlogPost {
   slug: string;
   title: string;
   seoTitle?: string;
+  metaDescription?: string;
+  publishedAt?: string;
   excerpt: string;
   /** Mỗi phần tử là một đoạn text thuần hoặc một chuỗi markdown đầy đủ.
    *  Nếu phần tử đầu tiên bắt đầu bằng '#' hoặc chứa '##', toàn bộ body

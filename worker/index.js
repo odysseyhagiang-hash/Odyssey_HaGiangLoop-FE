@@ -1,42 +1,55 @@
 import { canonicalUrl } from '../src/lib/canonical.ts';
 import { serveSitemap } from './sitemap.js';
-import { articleTitle, staticTitle } from '../src/lib/seoTitles.ts';
+import { articleTitle } from '../src/lib/seoTitles.ts';
+import { pageSeo } from '../src/lib/pageSeo.ts';
 
 const escapeAttribute = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
-async function initialTitle(canonical, ctx) {
+async function initialSeo(canonical, ctx) {
   const pathname = new URL(canonical).pathname;
-  const match = pathname.match(/^\/blog\/([a-zA-Z0-9_-]+)$/);
-  if (!match) return staticTitle(pathname);
+  const listing = pathname === '/blog';
+  const slug = pathname.match(/^\/blog\/([a-zA-Z0-9_-]+)$/)?.[1];
+  if (!slug && !listing) return pageSeo(canonical);
 
-  const slug = match[1];
-  const key = canonical + '?article-title-v1';
+  const key = canonical + '?public-page-seo-v2';
   const cache = caches.default;
   const cached = await cache.match(key).catch(() => undefined);
   if (cached && Date.now() - Number(cached.headers.get('X-Saved-At')) < 180_000) {
-    return cached.text();
+    return cached.json();
   }
 
   try {
-    const response = await fetch('https://odyssey-hagiangloop-be-lzuu.onrender.com/api/blogs/' + slug, {
+    const base = 'https://odyssey-hagiangloop-be-lzuu.onrender.com';
+    const response = await fetch(base + (listing ? '/sitemap-blogs.xml' : '/api/blogs/' + slug), {
       redirect: 'manual',
       signal: AbortSignal.timeout(2500),
     });
-    if (response.status === 404) return undefined;
+    if (response.status === 404 && !listing) return undefined;
     if (!response.ok) throw new Error('Blog API HTTP ' + response.status);
-    const { data } = await response.json();
-    if (data?.status !== 'published' || data.slug !== slug || !data.title?.trim()) return undefined;
-
-    const title = articleTitle(data);
-    const saved = new Response(title, {
+    let seo;
+    if (listing) {
+      const xml = await response.text();
+      const slugs = [...xml.matchAll(/<loc>https:\/\/www\.odysseyhagiangloop\.com\/blog\/([a-zA-Z0-9_-]+)<\/loc>/g)].map(m => m[1]);
+      if (!slugs.length || !xml.includes('</urlset>')) throw new Error('Missing blog list');
+      seo = pageSeo(canonical, undefined, [...new Set(slugs)].slice(0, 100));
+    } else {
+      const { data } = await response.json();
+      if (data?.status !== 'published' || data.slug !== slug || !data.title?.trim()) return undefined;
+      seo = pageSeo(canonical, { ...data, cover: data.thumbnail?.url || data.cover,
+        publishedAt: data.publishedAt || data.createdAt });
+    }
+    if (!seo) return undefined;
+    const saved = new Response(JSON.stringify(seo), {
       headers: { 'Cache-Control': 'public, max-age=86400', 'X-Saved-At': String(Date.now()) },
     });
-    ctx.waitUntil(cache.put(key, saved).catch(error => console.warn('Title cache:', error.message)));
-    return title;
+    ctx.waitUntil(cache.put(key, saved).catch(error => console.warn('SEO cache:', error.message)));
+    return seo;
   } catch (error) {
-    console.warn('Article title:', error.message);
-    if (cached) return cached.text();
-    return articleTitle({ title: slug.replaceAll('-', ' ') });
+    console.warn('Page metadata:', error.message);
+    if (cached) return cached.json();
+    if (listing) return pageSeo(canonical);
+    const label = slug.replaceAll('-', ' ');
+    return { title: articleTitle({ title: label }), description: label + ' — Odyssey Ha Giang Loop' };
   }
 }
 
@@ -55,7 +68,8 @@ export default {
       !response.headers.get('Content-Type')?.toLowerCase().includes('text/html')) return response;
 
     const canonical = canonicalUrl(request.url);
-    const title = request.method === 'GET' ? await initialTitle(canonical, ctx) : undefined;
+    const seo = request.method === 'GET' ? await initialSeo(canonical, ctx) : undefined;
+    const title = seo?.title;
     const html = new Response(response.body, response);
     html.headers.delete('ETag');
     html.headers.delete('Last-Modified');
@@ -68,6 +82,13 @@ export default {
       rewriter.on('title', { element(element) { element.setInnerContent(title); } });
       rewriter.on('meta[property="og:title"]', metaTitle);
       rewriter.on('meta[name="twitter:title"]', metaTitle);
+      const description = { element(element) { element.setAttribute('content', escapeAttribute(seo.description)); } };
+      rewriter.on('meta[name="description"]', description);
+      rewriter.on('meta[property="og:description"]', description);
+      rewriter.on('meta[name="twitter:description"]', description);
+      if (seo.json) rewriter.on('head', { element(element) {
+        element.append('<script id="page-schema" type="application/ld+json">' + seo.json + '</script>', { html: true });
+      } });
     }
     return rewriter
       .on('link[rel~="canonical"]', { element(element) { element.remove(); } })
