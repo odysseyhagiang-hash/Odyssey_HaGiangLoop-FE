@@ -63,7 +63,7 @@ export async function serveSitemap(request, env, ctx) {
     if (!asset.ok) throw new Error('Missing build sitemap');
     snapshot = await asset.text();
     const response = await fetch(BLOG_FEED, {
-      redirect: 'error',
+      redirect: 'manual',
       signal: AbortSignal.timeout(8000),
     });
     if (!response.ok) throw new Error('Blog sitemap HTTP ' + response.status);
