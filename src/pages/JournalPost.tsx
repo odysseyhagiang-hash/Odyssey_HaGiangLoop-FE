@@ -5,6 +5,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeftIcon } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { useSeo } from '../hooks/useSeo';
+import { articleTitle } from '../lib/seoTitles';
 import { apiGetPostBySlug, apiGetPosts } from '../lib/api';
 import { blogImageOnError, formatDate } from '../lib/utils';
 import { PageHero } from '../components/layout/PageHero';
@@ -23,18 +24,26 @@ export function JournalPost({ previewPost }: { previewPost?: BlogPost } = {}) {
   useEffect(() => {
     if (previewPost) { setPost(previewPost); setPostsList([]); setLoading(false); return; }
     if (!slug) return;
+    let active = true;
     setLoading(true);
-    Promise.all([apiGetPostBySlug(slug), apiGetPosts()]).then(([foundPost, allPosts]) => {
+    setPost(undefined);
+    setPostsList([]);
+    apiGetPostBySlug(slug).then(foundPost => {
+      if (!active) return;
       setPost(foundPost);
-      setPostsList(allPosts);
       setLoading(false);
     }).catch(() => {
-      setLoading(false);
+      if (active) setLoading(false);
     });
+    apiGetPosts().then(posts => {
+      if (active) setPostsList(posts);
+    }).catch(() => { /* Related articles are optional. */ });
+    return () => { active = false; };
   }, [slug, previewPost]);
 
   useSeo({
-    title: post ? post.title : 'Article not found',
+    title: post && (previewPost || post.slug === slug) ? articleTitle(post) : '',
+    disableSuffix: true,
     description: post ? post.excerpt : 'This article could not be found.',
     image: post?.cover,
     type: 'article',
