@@ -128,6 +128,7 @@ const mapBackendToFrontend = (item: any): BlogPost => {
     updatedAt: item.updatedAt,
     slug: item.slug,
     title: item.title,
+    seoTitle: item.seoTitle || '',
     excerpt: item.excerpt || '',
     body: body.length > 0 ? body : [''],
     cover: item.thumbnail?.url || item.cover || blogFallbackImage(item.slug),
@@ -196,6 +197,7 @@ export async function apiSavePost(
 ): Promise<BlogPost> {
   const payload = {
     title: postData.title,
+    seoTitle: postData.seoTitle,
     slug: postData.slug,
     excerpt: postData.excerpt,
     content: postData.body.join('\n\n'),
