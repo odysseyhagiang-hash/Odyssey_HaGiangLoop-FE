@@ -5,6 +5,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeftIcon } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { useSeo } from '../hooks/useSeo';
+import { articleDescription } from '../lib/pageSeo';
 import { articleTitle } from '../lib/seoTitles';
 import { apiGetPostBySlug, apiGetPosts } from '../lib/api';
 import { blogImageOnError, formatDate } from '../lib/utils';
@@ -44,7 +45,8 @@ export function JournalPost({ previewPost }: { previewPost?: BlogPost } = {}) {
   useSeo({
     title: post && (previewPost || post.slug === slug) ? articleTitle(post) : '',
     disableSuffix: true,
-    description: post ? post.excerpt : 'This article could not be found.',
+    description: post ? articleDescription(post) : 'This article could not be found.',
+    article: post && !previewPost && post.slug === slug ? post : undefined,
     image: post?.cover,
     type: 'article',
     ready: !loading && !!post && post.slug === slug,
