@@ -1,9 +1,14 @@
 import { canonicalUrl } from '../src/lib/canonical.ts';
+import { serveSitemap } from './sitemap.js';
 
 const escapeAttribute = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
+    if (new URL(request.url).pathname === '/sitemap.xml' && ['GET', 'HEAD'].includes(request.method)) {
+      return serveSitemap(request, env, ctx);
+    }
+
     // HTML is rewritten per route. Never reuse the shared index.html validator.
     const headers = new Headers(request.headers);
     headers.delete('If-None-Match');
