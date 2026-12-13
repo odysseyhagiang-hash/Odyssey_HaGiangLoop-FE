@@ -21,6 +21,7 @@ export function formatPrice(amount: number, currency = 'USD'): string {
 
 export function formatDate(value: string): string {
   return new Date(value).toLocaleDateString('en-US', {
+    timeZone: 'Asia/Ho_Chi_Minh',
     day: 'numeric',
     month: 'long',
     year: 'numeric'

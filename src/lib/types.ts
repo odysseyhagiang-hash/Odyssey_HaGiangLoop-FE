@@ -115,6 +115,12 @@ export interface GalleryItem {
 }
 
 export interface BlogPost {
+  revisionNo?: number;
+  currentSlug?: string;
+  newSlug?: string;
+  kind?: 'minor' | 'major';
+  aliases?: string[];
+  hasPending?: boolean;
   _id?: string;
   status?: 'draft' | 'scheduled' | 'published';
   publishAt?: string | null;

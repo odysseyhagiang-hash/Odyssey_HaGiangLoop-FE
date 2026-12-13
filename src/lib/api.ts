@@ -118,7 +118,7 @@ export async function apiVerifyAuth(): Promise<boolean> {
   }
 }
 
-// Map backend blog model to frontend BlogPost!
+const vietnamDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' });
 const mapBackendToFrontend = (item: any): BlogPost => {
   const body = item.content ? [item.content] : [];
   return {
@@ -127,6 +127,11 @@ const mapBackendToFrontend = (item: any): BlogPost => {
     publishAt: item.publishAt || null,
     updatedAt: item.updatedAt,
     slug: item.slug,
+    revisionNo: item.revisionNo,
+    currentSlug: item.currentSlug,
+    hasPending: item.hasPending,
+    kind: item.kind,
+    aliases: item.aliases,
     title: item.title,
     seoTitle: item.seoTitle || '',
     metaDescription: item.metaDescription || '',
@@ -134,7 +139,7 @@ const mapBackendToFrontend = (item: any): BlogPost => {
     excerpt: item.excerpt || '',
     body: body.length > 0 ? body : [''],
     cover: item.thumbnail?.url || item.cover || blogFallbackImage(item.slug),
-    date: (item.publishedAt || item.createdAt || new Date().toISOString()).slice(0, 10),
+    date: vietnamDate.format(new Date(item.publishedAt || item.createdAt || Date.now())),
     readingTime: item.readingTime || '5 min read',
     category: item.category || 'Journal',
   };
@@ -201,7 +206,9 @@ export async function apiSavePost(
     title: postData.title,
     seoTitle: postData.seoTitle,
     metaDescription: postData.metaDescription,
-    slug: postData.slug,
+    newSlug: postData.newSlug,
+    expectedRevision: postData.revisionNo,
+    kind: postData.kind,
     excerpt: postData.excerpt,
     content: postData.body.join('\n\n'),
     readingTime: postData.readingTime,
@@ -256,6 +263,15 @@ export async function apiDeletePost(idOrSlug: string, slug: string): Promise<boo
   }
 }
 
+export interface ArticleVersion {
+  version: number; actor: string; action: string; kind: string;
+  savedAt: string; releasedAt?: string; snapshot: Record<string, unknown>;
+}
+export async function apiGetHistory(id: string, before?: number): Promise<ArticleVersion[]> {
+  const url = getApiBase() + '/blogs/admin/' + encodeURIComponent(id) + '/history';
+  const res = await fetch(url + (before ? '?before=' + before : ''), { credentials: 'include', cache: 'no-store' });
+  return (await confirmedResponse(res)).data;
+}
 export async function apiGetAdminPost(id: string): Promise<BlogPost> {
   const res = await fetch(`${getApiBase()}/blogs/admin/${encodeURIComponent(id)}`, { credentials: 'include', cache: 'no-store' });
   return mapBackendToFrontend((await confirmedResponse(res)).data);

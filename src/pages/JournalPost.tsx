@@ -1,7 +1,7 @@
 import { ArticleMarkdown } from '../components/ArticleMarkdown';
 import { ARTICLE_TOOLS_MARKER } from '../lib/articleTools';
 import { useState, useEffect } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeftIcon } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { useSeo } from '../hooks/useSeo';
@@ -69,7 +69,16 @@ export function JournalPost({ previewPost }: { previewPost?: BlogPost } = {}) {
 
   if (!post) return <NotFound />;
 
-  const markdownBody = Array.isArray(post.body) ? post.body.join('\n\n') : String(post.body || '');
+  if (!previewPost && slug && post.slug !== slug && post.aliases?.includes(slug)) {
+    return <Navigate replace to={'/blog/' + post.slug + window.location.search + window.location.hash} />;
+  }
+  const aliases = new Map<string, string>();
+  for (const item of postsList) for (const old of item.aliases || []) aliases.set(old, item.slug);
+  const source = Array.isArray(post.body) ? post.body.join('\n\n') : String(post.body || '');
+  const markdownBody = aliases.size ? source.replace(
+    /(\]\(\s*<?)(?:https?:\/\/(?:www\.)?odysseyhagiangloop\.com)?\/blog\/([a-zA-Z0-9_-]+)\/?(?=[?#>\s)])/g,
+    (link, prefix, old) => aliases.has(old) ? prefix + '/blog/' + aliases.get(old) : link
+  ) : source;
   const related = postsList.filter((item) => item.slug !== post.slug).slice(0, 3);
 
   return (
@@ -160,7 +169,7 @@ export function JournalPost({ previewPost }: { previewPost?: BlogPost } = {}) {
               }}
 
             >
-              {(Array.isArray(post.body) ? post.body.join('\n') : String(post.body || ''))
+              {markdownBody
                 .replace(/(#{1,6})([^\s#])/g, '$1 $2')
                 .replace(/<b>(.*?)<\/b>/gi, '**$1**')
                 .replace(/<strong>(.*?)<\/strong>/gi, '**$1**')
