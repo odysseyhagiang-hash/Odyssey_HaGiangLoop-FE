@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { brand } from '../lib/data';
 import { canonicalUrl } from '../lib/canonical';
+import { staticTitle } from '../lib/seoTitles';
 import { trackPageView } from '../lib/analytics';
 
 export interface SeoConfig {
@@ -38,7 +39,10 @@ function upsertCanonical(href: string) {
 /** Applies document title, description and Open Graph / Twitter metadata for a route. */
 export function useSeo({ title, description, image, type = 'website', disableSuffix, canonical, ready = true }: SeoConfig): void {
   useEffect(() => {
-    const fullTitle = disableSuffix ? title : `${title} · ${brand.name}`;
+    if (!title) return;
+    const canonicalHref = canonicalUrl(canonical || window.location.href);
+    const fullTitle = staticTitle(new URL(canonicalHref).pathname)
+      ?? (disableSuffix ? title : `${title} · ${brand.name}`);
     document.title = fullTitle;
 
     upsertMeta('meta[name="description"]', 'name', 'description', description);
@@ -55,7 +59,6 @@ export function useSeo({ title, description, image, type = 'website', disableSuf
       upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', image);
     }
 
-    const canonicalHref = canonicalUrl(canonical || window.location.href);
     if (canonicalHref) {
       upsertCanonical(canonicalHref);
       upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonicalHref);
