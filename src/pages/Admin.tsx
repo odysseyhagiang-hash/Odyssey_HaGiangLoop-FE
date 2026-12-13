@@ -209,6 +209,7 @@ export function Admin() {
   const lastSaved = useRef('');
   const [blogForm, setBlogForm] = useState({
     title: '',
+    seoTitle: '',
     slug: '',
     excerpt: '',
     body: '',
@@ -433,6 +434,7 @@ export function Admin() {
       setEditingPost(post);
       setBlogForm({
         title: post.title,
+        seoTitle: post.seoTitle || '',
         slug: post.slug,
         excerpt: post.excerpt,
         body: post.body.filter(p => p.trim().length > 0).join('\n\n'),
@@ -445,6 +447,7 @@ export function Admin() {
       setEditingPost(null);
       setBlogForm({
         title: '',
+        seoTitle: '',
         slug: '',
         excerpt: '',
         body: '',
@@ -495,6 +498,7 @@ export function Admin() {
       clientRequestId: requestId.current,
       slug: blogForm.slug,
       title: blogForm.title,
+      seoTitle: blogForm.seoTitle.trim(),
       excerpt: blogForm.excerpt,
       body: [blogForm.body],
       date: editingPost ? editingPost.date : new Date().toISOString().split('T')[0],
@@ -1350,6 +1354,15 @@ export function Admin() {
                     onChange={e => handleBlogFormChange('slug', e.target.value)}
                   />
                 </div>
+
+                <TextField
+                  label="SEO Title (optional)"
+                  value={blogForm.seoTitle}
+                  maxLength={200}
+                  placeholder={blogForm.title || 'Use the article title'}
+                  hint="Leave blank to use the article title and site name. Your headline and URL stay the same."
+                  onChange={e => handleBlogFormChange('seoTitle', e.target.value)}
+                />
 
                 <div className="grid gap-5 sm:grid-cols-2">
                   <SelectField
