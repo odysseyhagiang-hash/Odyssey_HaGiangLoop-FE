@@ -13,14 +13,15 @@ import { CtaBanner } from '../components/sections/CtaBanner';
 import { BlogPost } from '../lib/types';
 
 export function Journal() {
+  const [postsList, setPostsList] = useState<BlogPost[]>([]);
   useSeo({
+    blogItems: postsList,
     title: 'Blog',
     description:
       'Field notes from our guides in Ha Giang — weather windows, packing lists, highland culture and the case for staying an extra night.',
     image: images.blogHero
   });
 
-  const [postsList, setPostsList] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
 
