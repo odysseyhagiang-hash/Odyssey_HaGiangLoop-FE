@@ -1,3 +1,6 @@
+import { articleDescription } from '../lib/pageSeo';
+import { articleTitle } from '../lib/seoTitles';
+import { CANONICAL_ORIGIN } from '../lib/canonical';
 import { ArticleTools } from '../components/ArticleTools';
 import { ContactAlerts } from '../components/ContactAlerts';
 import { SettingsPanel } from '../components/admin/SettingsPanel';
@@ -210,6 +213,7 @@ export function Admin() {
   const [blogForm, setBlogForm] = useState({
     title: '',
     seoTitle: '',
+    metaDescription: '',
     slug: '',
     excerpt: '',
     body: '',
@@ -435,6 +439,7 @@ export function Admin() {
       setBlogForm({
         title: post.title,
         seoTitle: post.seoTitle || '',
+        metaDescription: post.metaDescription || '',
         slug: post.slug,
         excerpt: post.excerpt,
         body: post.body.filter(p => p.trim().length > 0).join('\n\n'),
@@ -448,6 +453,7 @@ export function Admin() {
       setBlogForm({
         title: '',
         seoTitle: '',
+        metaDescription: '',
         slug: '',
         excerpt: '',
         body: '',
@@ -499,6 +505,7 @@ export function Admin() {
       slug: blogForm.slug,
       title: blogForm.title,
       seoTitle: blogForm.seoTitle.trim(),
+      metaDescription: blogForm.metaDescription.trim(),
       excerpt: blogForm.excerpt,
       body: [blogForm.body],
       date: editingPost ? editingPost.date : new Date().toISOString().split('T')[0],
@@ -1363,6 +1370,22 @@ export function Admin() {
                   hint="Leave blank to use the article title and site name. Your headline and URL stay the same."
                   onChange={e => handleBlogFormChange('seoTitle', e.target.value)}
                 />
+                <TextAreaField
+                  label="Meta Description (optional)"
+                  value={blogForm.metaDescription}
+                  rows={3}
+                  maxLength={320}
+                  placeholder="Leave blank to use the article summary"
+                  hint={blogForm.metaDescription.length + '/320 characters. Leave blank for an automatic description.'}
+                  onChange={e => handleBlogFormChange('metaDescription', e.target.value)}
+                />
+                <section aria-label="Search preview" className="rounded-2xl border border-ink/10 bg-white p-4 [overflow-wrap:anywhere]">
+                  <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-muted">Search preview</h4>
+                  <p className="text-xs text-ink-soft">{CANONICAL_ORIGIN}/blog/{blogForm.slug || 'article-url'}</p>
+                  <p className="mt-1 text-lg leading-snug text-blue-800">{blogForm.seoTitle.trim() || (blogForm.title.trim() ? articleTitle(blogForm) : 'Article title')}</p>
+                  <p className="mt-1 text-sm text-ink-soft">{articleDescription(blogForm) || 'Your article summary will appear here.'}</p>
+                  <p className="mt-3 text-xs text-ink-muted">Google may display a different title or description.</p>
+                </section>
 
                 <div className="grid gap-5 sm:grid-cols-2">
                   <SelectField
