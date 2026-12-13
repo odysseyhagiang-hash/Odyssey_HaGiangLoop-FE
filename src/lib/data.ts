@@ -994,7 +994,7 @@ export const features: Feature[] = [
     id: 'small',
     title: 'Small by design',
     description:
-      'Eleven travellers maximum on group departures. Small enough to fit around one dinner table and one village courtyard.',
+      'Group departures are limited to 8 guests. Small enough to fit around one dinner table and one village courtyard.',
     icon: 'users'
   },
   {
