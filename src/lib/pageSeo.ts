@@ -1,4 +1,5 @@
 import { brand, destinations, tours } from './data';
+import { getMinPrice } from './tourPrice';
 import { CANONICAL_ORIGIN as origin } from './canonical';
 import { articleTitle, staticTitle } from './seoTitles';
 
@@ -85,6 +86,8 @@ export function pageSeo(url: string, post?: Article, blogs?: string[]) {
   const agency = { '@type': 'TravelAgency', '@id': agencyId, name: brand.name, url: home, logo: home + 'logo/logo.webp' };
   if (path === '/') {
     graph.push({ ...agency, telephone: brand.phone, image: agency.logo, description,
+      sameAs: ['https://www.facebook.com/odysseyhostel/', 'https://www.instagram.com/odyssey.hagiangloop/',
+        'https://www.tripadvisor.com/Attraction_Review-g1544599-d26321485-Reviews-Ha_Giang_Odyssey_Hostel_Tours_Motorbike_Rental-Ha_Giang_Ha_Giang_Province.html'],
       address: { '@type': 'PostalAddress', streetAddress: brand.address, addressLocality: 'Ha Giang', addressCountry: 'VN' } });
     graph.push({ '@type': 'WebSite', '@id': siteId, url: home, name: brand.name, publisher: { '@id': agencyId } });
   }
@@ -98,6 +101,12 @@ export function pageSeo(url: string, post?: Article, blogs?: string[]) {
     trail.push({ name, item: url });
     page.breadcrumb = { '@type': 'BreadcrumbList', itemListElement: trail.map((step, i) => ({ '@type': 'ListItem', position: i + 1, ...step })) };
   }
+  if (path === '/booking') {
+    page.mentions = [
+      { '@type': 'Hostel', name: 'Odyssey Hostel', address: brand.address },
+      { '@type': 'Hostel', name: 'Odyssey Hostel 2', address: 'No 88, Nguyen Trai Ward, Ha Giang City' },
+    ];
+  }
   if (article) {
     const datePublished = iso(article.publishedAt);
     const dateModified = iso(article.updatedAt);
@@ -108,13 +117,16 @@ export function pageSeo(url: string, post?: Article, blogs?: string[]) {
       datePublished, dateModified: dateModified && (!datePublished || dateModified >= datePublished) ? dateModified : undefined,
       publisher: agency };
   } else if (tour || place) {
+    // TourDetail displays the lowest price per traveller. Luxury uses a separate price table.
+    const from = tour && tour.slug !== 'luxury-tour' ? getMinPrice(tour) : undefined;
     page.mainEntity = { '@type': tour ? 'TouristTrip' : 'TouristAttraction', '@id': url + '#entity', url, name, description,
-      image: imageUrl(tour?.image || place?.image), provider: tour ? agency : undefined };
+      image: imageUrl(tour?.image || place?.image), provider: tour ? agency : undefined,
+      offers: from && from > 0 ? { '@type': 'AggregateOffer', lowPrice: from, priceCurrency: 'VND', url } : undefined };
   } else if (section === path) {
     const slugs = path === '/blog' ? blogs : (path === '/journeys' ? tours : destinations).map(item => item.slug);
     if (slugs?.length) page.mainEntity = { '@type': 'ItemList', itemListOrder: 'https://schema.org/ItemListUnordered',
       itemListElement: slugs.map((slug, i) => ({ '@type': 'ListItem', position: i + 1, url: url + '/' + slug })) };
   }
-  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\u003c');
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
   return { title, description, json };
 }
