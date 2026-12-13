@@ -32,6 +32,21 @@ const descriptions = new Map<string, string>([
   ['/faq', 'Find answers about planning a Ha Giang Loop tour, preparing for a ride and booking with Odyssey in northern Vietnam.'],
   ['/contact', 'Contact Odyssey in Ha Giang City to ask about tour dates, routes, motorbike rentals or accommodation. Find our address and send an enquiry.'],
   ['/booking', 'Check bus routes, departure times, cabin options and room rates at Odyssey in Ha Giang City before or after your Ha Giang Loop tour.'],
+  ['/destinations/nho-que-canyon', 'See the Nho Que River below Ma Pi Leng Pass. Find out where the river runs between limestone cliffs and how to plan a stop on the Ha Giang Loop.'],
+  ['/destinations/ma-pi-leng-pass', 'Follow Ma Pi Leng Pass between Dong Van and Meo Vac. Plan your stops for views of the mountains and the Nho Que River below.'],
+  ['/destinations/quan-ba-heavens-gate', 'Stop at Quan Ba Heaven’s Gate for views across the valley and the Twin Mountains. Learn the local story behind their shape.'],
+  ['/destinations/lung-khuy-cave', 'Explore the limestone chambers and stalactites of Lung Khuy Cave in Quan Ba. Find out when to visit and what to look for underground.'],
+  ['/destinations/khau-lan-waterfall', 'Visit Khau Lan Waterfall in Quan Ba valley. See how the water drops over several tiers and plan a stop in the mountains of Ha Giang.'],
+  ['/destinations/lung-tam-weaving-village', 'Visit Lung Tam Weaving Village in Ha Giang to learn how Hmong artisans turn flax into linen and weave traditional textiles by hand.'],
+  ['/destinations/yen-minh-town', 'Plan a stop in Yen Minh Town between the mountain passes of Ha Giang. Explore the valley and learn about life in the surrounding villages.'],
+  ['/destinations/tham-ma-pass', 'Find the winding bends of Tham Ma Pass on the Ha Giang Loop. Learn where the pass sits on the route and when to stop for a view.'],
+  ['/destinations/hmong-kings-palace', 'Visit the Hmong King’s Palace in Dong Van. Discover its stone entrance, wooden buildings and the history of the family who lived here.'],
+  ['/destinations/lung-cu-flag-point', 'Plan a visit to Lung Cu Flag Tower in Dong Van and see the villages and mountain ridges near Vietnam’s northern border.'],
+  ['/destinations/vietnam-north-point', 'Visit Vietnam’s North Point in Dong Van for views of the Nho Que River and the mountain landscape along the northern border.'],
+  ['/destinations/dong-van-ancient-town', 'Walk through Dong Van Ancient Town on the Ha Giang Loop. Find old houses, cafés and a local market in the heart of the karst plateau.'],
+  ['/destinations/ban-an-stream-ngoc-long', 'Explore Ban An Stream in Ngoc Long, where clear green water runs through mountain forest. Check when to visit on your Ha Giang trip.'],
+  ['/destinations/du-gia-valley', 'Plan a stop in Du Gia Village among rice fields and mountain slopes. See what to do in the valley and when to visit on the Ha Giang Loop.'],
+  ['/destinations/du-gia-waterfall', 'Visit Du Gia Waterfall on the Ha Giang Loop. Learn about its natural pools, surrounding forest and the best season to plan a stop.'],
   ['/terms', 'Read the terms and conditions for booking tours and services with Odyssey Ha Giang Loop.'],
 ]);
 
@@ -40,10 +55,18 @@ function summary(text: string) {
   if (text.length <= 180) return text;
   const part = text.slice(0, 180);
   const end = part.search(/[.!?](?=\s|$)(?!.*[.!?](?:\s|$))/);
+  // Prefer a complete sentence over cutting a useful phrase in half.
+  if (end < 80) {
+    const next = text.slice(80, 240).search(/[.!?](?=\s|$)/);
+    if (next >= 0) return text.slice(0, 81 + next);
+    if (text.length <= 220) return text;
+    if (end >= 55) return part.slice(0, end + 1);
+  }
   return end >= 80 ? part.slice(0, end + 1) : part.replace(/\s+\S*$/, '').replace(/[,;:.]+$/, '') + '…';
 }
 
 for (const place of destinations) {
+  if (descriptions.has('/destinations/' + place.slug)) continue;
   const text = clean(place.description) || place.blurb;
   descriptions.set('/destinations/' + place.slug, summary(text.startsWith(place.name) ? text : place.name + ' — ' + text));
 }
@@ -83,12 +106,12 @@ export function pageSeo(url: string, post?: Article, blogs?: string[]) {
   const place = destinations.find(item => path === '/destinations/' + item.slug);
   const name = article?.title || place?.name || tour?.name || title;
   const graph: Record<string, unknown>[] = [];
-  const agency = { '@type': 'TravelAgency', '@id': agencyId, name: brand.name, url: home, logo: home + 'logo/logo.webp' };
+  const agency = { '@type': 'TravelAgency', '@id': agencyId, name: brand.name, url: home, logo: home + 'logo/logo.webp',
+    telephone: brand.phone, address: { '@type': 'PostalAddress', streetAddress: brand.address, addressLocality: 'Ha Giang', addressCountry: 'VN' } };
   if (path === '/') {
-    graph.push({ ...agency, telephone: brand.phone, image: agency.logo, description,
+    graph.push({ ...agency, image: agency.logo, description,
       sameAs: ['https://www.facebook.com/odysseyhostel/', 'https://www.instagram.com/odyssey.hagiangloop/',
-        'https://www.tripadvisor.com/Attraction_Review-g1544599-d26321485-Reviews-Ha_Giang_Odyssey_Hostel_Tours_Motorbike_Rental-Ha_Giang_Ha_Giang_Province.html'],
-      address: { '@type': 'PostalAddress', streetAddress: brand.address, addressLocality: 'Ha Giang', addressCountry: 'VN' } });
+        'https://www.tripadvisor.com/Attraction_Review-g1544599-d26321485-Reviews-Ha_Giang_Odyssey_Hostel_Tours_Motorbike_Rental-Ha_Giang_Ha_Giang_Province.html'] });
     graph.push({ '@type': 'WebSite', '@id': siteId, url: home, name: brand.name, publisher: { '@id': agencyId } });
   }
   const section = article || path === '/blog' ? '/blog' : tour || path === '/journeys' ? '/journeys' : place || path === '/destinations' ? '/destinations' : '';
