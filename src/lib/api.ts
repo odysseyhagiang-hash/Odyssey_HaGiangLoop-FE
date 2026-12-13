@@ -118,7 +118,7 @@ export async function apiVerifyAuth(): Promise<boolean> {
   }
 }
 
-// Map backend blog model to frontend BlogPost!
+const vietnamDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' });
 const mapBackendToFrontend = (item: any): BlogPost => {
   const body = item.content ? [item.content] : [];
   return {
@@ -139,7 +139,7 @@ const mapBackendToFrontend = (item: any): BlogPost => {
     excerpt: item.excerpt || '',
     body: body.length > 0 ? body : [''],
     cover: item.thumbnail?.url || item.cover || blogFallbackImage(item.slug),
-    date: (item.publishedAt || item.createdAt || new Date().toISOString()).slice(0, 10),
+    date: vietnamDate.format(new Date(item.publishedAt || item.createdAt || Date.now())),
     readingTime: item.readingTime || '5 min read',
     category: item.category || 'Journal',
   };
