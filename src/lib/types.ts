@@ -115,6 +115,12 @@ export interface GalleryItem {
 }
 
 export interface BlogPost {
+  editedAt?: string;
+  lastMajorAt?: string;
+  authorName?: string;
+  reviewedBy?: string;
+  updateSummary?: string;
+  importantLinksChanged?: boolean;
   revisionNo?: number;
   currentSlug?: string;
   newSlug?: string;
