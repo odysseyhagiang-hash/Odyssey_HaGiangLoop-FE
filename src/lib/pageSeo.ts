@@ -11,6 +11,9 @@ interface Article {
   excerpt?: string;
   cover?: string;
   publishedAt?: string;
+  authorName?: string;
+  reviewedBy?: string;
+  lastMajorAt?: string;
   updatedAt?: string;
   category?: string;
 }
@@ -92,8 +95,8 @@ function imageUrl(src?: string) {
     return image.protocol === 'https:' ? image.href : undefined;
   } catch { return undefined; }
 }
-function iso(value?: string) {
-  return value && Number.isFinite(Date.parse(value)) ? new Date(value).toISOString() : undefined;
+export function iso(value?: string) {
+  return value && Number.isFinite(Date.parse(value)) ? new Date(Date.parse(value) + 7 * 3600000).toISOString().replace('Z', '+07:00') : undefined;
 }
 
 export function pageSeo(url: string, post?: Article, blogs?: string[]) {
@@ -132,12 +135,12 @@ export function pageSeo(url: string, post?: Article, blogs?: string[]) {
   }
   if (article) {
     const datePublished = iso(article.publishedAt);
-    const dateModified = iso(article.updatedAt);
-    const review = clean(article.excerpt).match(/^Reviewed by ([\p{L} .’']+) - /u);
-    if (review) page.reviewedBy = { '@type': 'Person', name: review[1].trim() };
+    const dateModified = iso(article.lastMajorAt || article.updatedAt);
+    if (article.reviewedBy?.trim()) page.reviewedBy = { '@type': 'Person', name: article.reviewedBy.trim() };
     page.mainEntity = { '@type': 'BlogPosting', '@id': url + '#post', url, headline: article.title, description,
       mainEntityOfPage: { '@id': url + '#webpage' }, image: imageUrl(article.cover), articleSection: article.category,
       datePublished, dateModified: dateModified && (!datePublished || dateModified >= datePublished) ? dateModified : undefined,
+      author: article.authorName?.trim() ? { '@type': 'Person', name: article.authorName.trim() } : undefined,
       publisher: agency };
   } else if (tour || place) {
     // TourDetail displays the lowest price per traveller. Luxury uses a separate price table.

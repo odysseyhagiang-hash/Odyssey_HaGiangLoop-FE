@@ -5,7 +5,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeftIcon } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { useSeo } from '../hooks/useSeo';
-import { articleDescription } from '../lib/pageSeo';
+import { articleDescription, iso } from '../lib/pageSeo';
 import { articleTitle } from '../lib/seoTitles';
 import { apiGetPostBySlug, apiGetPosts } from '../lib/api';
 import { blogImageOnError, formatDate } from '../lib/utils';
@@ -88,7 +88,14 @@ export function JournalPost({ previewPost }: { previewPost?: BlogPost } = {}) {
         title={post.title}
         description={post.excerpt}
         image={post.cover}
-        imageAlt={post.title} />
+        imageAlt={post.title}>
+        <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-white break-words">
+          {post.authorName && <span>By {post.authorName}</span>}
+          {post.publishedAt && <span>Published <time dateTime={iso(post.publishedAt)}>{formatDate(post.publishedAt)}</time></span>}
+          {post.lastMajorAt && <span>Last updated <time dateTime={iso(post.lastMajorAt)}>{formatDate(post.lastMajorAt)}</time></span>}
+          {post.reviewedBy && <span>Reviewed by {post.reviewedBy}</span>}
+        </div>
+      </PageHero>
 
       <Section tone="canvas">
         <Container className="max-w-[920px]">
@@ -100,9 +107,11 @@ export function JournalPost({ previewPost }: { previewPost?: BlogPost } = {}) {
               All blog posts
             </Link>
 
-            <p className="mt-8 border-b border-ink/10 pb-8 text-xs uppercase tracking-[0.16em] text-ink-muted">
-              {previewPost ? `Private preview · ${post.status}` : `Published on ${formatDate(post.date)}`}
-            </p>
+            {previewPost && <p className="mt-6 text-sm">Private preview · {post.status}</p>}
+            {post.updateSummary && <aside className="mt-8 rounded-2xl border border-forest-500/20 bg-forest-50 p-5 text-forest-900">
+              <h2 className="font-display text-xl">What’s new in this update</h2>
+              <p className="mt-2 whitespace-pre-wrap break-words">{post.updateSummary}</p>
+            </aside>}
           </Reveal>
 
           <Reveal className="mt-10">

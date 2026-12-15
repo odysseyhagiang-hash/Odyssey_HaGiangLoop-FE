@@ -107,7 +107,7 @@ export function Journal() {
                 </h2>
                 <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-ink-soft">{lead.excerpt}</p>
                 <p className="mt-8 text-xs text-ink-muted">
-                  {formatDate(lead.date)} · {lead.readingTime}
+                  {lead.lastMajorAt ? 'Last updated ' + formatDate(lead.lastMajorAt) : formatDate(lead.date)} · {lead.readingTime}
                 </p>
               </div>
             </article>

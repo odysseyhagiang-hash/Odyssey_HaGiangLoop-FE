@@ -28,7 +28,7 @@ export function PostCard({ post }: {post: BlogPost;}) {
         </h3>
         <p className="mt-3 text-sm leading-relaxed text-ink-soft">{post.excerpt}</p>
         <p className="mt-auto pt-7 text-xs text-ink-muted">
-          {formatDate(post.date)} · {post.readingTime}
+          {post.lastMajorAt ? 'Last updated ' + formatDate(post.lastMajorAt) : formatDate(post.date)} · {post.readingTime}
         </p>
       </div>
     </motion.article>);
