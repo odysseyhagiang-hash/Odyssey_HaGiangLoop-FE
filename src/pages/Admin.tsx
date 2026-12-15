@@ -196,6 +196,13 @@ export function Admin() {
 
   // Search & Filter
   const [blogSearch, setBlogSearch] = useState('');
+  const [blogSort, setBlogSort] = useState('editedAt');
+  const [dateFrom, setDateFrom] = useState('');
+  const [dateTo, setDateTo] = useState('');
+  const [byline, setByline] = useState('');
+  const [reviewer, setReviewer] = useState('');
+  const [summary, setSummary] = useState('');
+  const [linksChanged, setLinksChanged] = useState(false);
   const [blogStatusFilter, setBlogStatusFilter] = useState('all');
   const [contactFilter, setContactFilter] = useState<'all' | 'new' | 'replied' | 'archived'>('all');
 
@@ -429,7 +436,11 @@ export function Admin() {
     setEditorDirty(false);
     requestId.current = crypto.randomUUID();
     setAllowRename(!!post?.currentSlug && post.currentSlug !== post.slug);
-    setEditKind(post?.kind || 'major');
+    setEditKind(post?.kind || 'minor');
+    setByline(post?.authorName || '');
+    setReviewer(post?.status !== 'published' ? post?.reviewedBy || '' : '');
+    setSummary(post?.hasPending && post.kind === 'major' ? post.updateSummary || '' : '');
+    setLinksChanged(!!post?.importantLinksChanged);
     setSaveStatus(post?.status === 'published' ? 'draft' : post?.status || 'draft');
     setPublishTime(post?.publishAt ? new Date(new Date(post.publishAt).getTime() + 7 * 3600000).toISOString().slice(0, 16) : '');
     setSaveNotice('');
@@ -511,6 +522,10 @@ export function Admin() {
       _id: editingPost?._id,
       updatedAt: editingPost?.updatedAt,
       revisionNo: editingPost?.revisionNo,
+      authorName: byline.trim(),
+      reviewedBy: reviewer.trim(),
+      updateSummary: editKind === 'major' ? summary.trim() : undefined,
+      importantLinksChanged: editKind === 'minor' && linksChanged,
       kind: editingPost?.status === 'published' || editingPost?.hasPending ? editKind : undefined,
       newSlug: editingPost && blogForm.slug !== editingPost.slug ? blogForm.slug : undefined,
       status: targetStatus,
@@ -536,6 +551,10 @@ export function Admin() {
       if (selectedFile) { setBlogForm(current => ({ ...current, cover: coverUrl })); setPreviewUrl(coverUrl); setSelectedFile(null); }
       const saved = await apiSavePost(postData, coverUrl);
       setEditingPost(saved);
+      if (saved.status === 'published') {
+        setSummary(''); setReviewer(''); setEditKind('minor'); setLinksChanged(false);
+      }
+      setBlogPage(1);
       setAllowRename(!!saved.currentSlug && saved.currentSlug !== saved.slug);
       setSaveStatus(saved.status === 'published' ? 'draft' : saved.status || 'draft');
       setEditorDirty(false);
@@ -832,7 +851,18 @@ export function Admin() {
   };
 
   // Filtering
-  const filteredPosts = postsList.filter(p => (blogStatusFilter === 'all' || (p.status || 'published') === blogStatusFilter || (blogStatusFilter === 'published' && p.hasPending))).filter(p =>
+  const dayVN = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' });
+  const chosenDate = (post: BlogPost) => blogSort === 'publishedAt' ? post.publishedAt : post.editedAt;
+  const inPeriod = (post: BlogPost) => {
+    if (!dateFrom && !dateTo) return true;
+    const value = chosenDate(post);
+    if (!value) return false;
+    const day = dayVN.format(new Date(value));
+    return (!dateFrom || day >= dateFrom) && (!dateTo || day <= dateTo);
+  };
+  const filteredPosts = postsList.filter(inPeriod)
+    .sort((a, b) => (Date.parse(chosenDate(b) || '') || 0) - (Date.parse(chosenDate(a) || '') || 0))
+    .filter(p => (blogStatusFilter === 'all' || (p.status || 'published') === blogStatusFilter || (blogStatusFilter === 'published' && p.hasPending))).filter(p =>
     p.title.toLowerCase().includes(blogSearch.toLowerCase()) ||
     p.excerpt.toLowerCase().includes(blogSearch.toLowerCase())
   );
@@ -1061,6 +1091,22 @@ export function Admin() {
                 </button>
               </div>
 
+              <div className="mb-3 flex flex-wrap items-end gap-3 text-sm">
+                <label>Sort by
+                  <select aria-label="Sort articles by" className="ml-2 rounded-lg border p-2" value={blogSort}
+                    onChange={e => { setBlogSort(e.target.value); setBlogPage(1); }}>
+                    <option value="editedAt">Last edited · newest first</option>
+                    <option value="publishedAt">First published · newest first</option>
+                  </select>
+                </label>
+                <label>From <input className="rounded-lg border p-2" type="date" value={dateFrom} max={dateTo}
+                  onChange={e => { setDateFrom(e.target.value); setBlogPage(1); }} /></label>
+                <label>To <input className="rounded-lg border p-2" type="date" value={dateTo} min={dateFrom}
+                  onChange={e => { setDateTo(e.target.value); setBlogPage(1); }} /></label>
+                {(dateFrom || dateTo) && <button type="button" className="underline py-2" onClick={() => {
+                  setDateFrom(''); setDateTo(''); setBlogPage(1);
+                }}>Clear dates</button>}
+              </div>
               <div className="mb-4 space-y-2"><label className="text-sm">Article status <select aria-label="Filter article status" className="rounded-lg border p-2" value={blogStatusFilter} onChange={e => { setBlogStatusFilter(e.target.value); setBlogPage(1); }}><option value="all">All</option><option value="draft">Draft</option><option value="scheduled">Scheduled</option><option value="published">Published</option></select></label>{saveNotice && <p role="status" className="text-sm">{saveNotice}</p>}</div>
               {/* Blog list */}
               {filteredPosts.length === 0 ? (
@@ -1085,8 +1131,9 @@ export function Admin() {
                             {post.category} · {post.readingTime} · {post.hasPending && 'Live + private edit · '}{post.status || 'published'}{post.publishAt && ` · ${new Date(post.publishAt).toLocaleString('en-GB', { timeZone: 'Asia/Ho_Chi_Minh' })} Vietnam`}
                           </div>
                           <h3 className="mt-2 font-display text-lg leading-snug truncate">{post.title}</h3>
-                          <p className="mt-1 text-xs text-ink-muted truncate">
-                            {post.date}
+                          <p className="mt-1 text-xs text-ink-muted leading-relaxed">
+                            {post.publishedAt ? 'Published ' + post.date : 'Not yet published'}
+                            {post.editedAt && ' · Last edited ' + new Date(post.editedAt).toLocaleString('en-GB', { timeZone: 'Asia/Ho_Chi_Minh' }) + ' (Vietnam)'}
                           </p>
                         </div>
                         <div className="flex gap-2 self-start md:self-center">
@@ -1359,13 +1406,33 @@ export function Admin() {
                   {saveNotice && <p role="status" className="text-sm">{saveNotice}</p>}
                   {editingPost && (editingPost.status === 'published' || editingPost.hasPending) && <>
                     <p className="text-sm text-forest-800 break-all">Live at /blog/{editingPost.currentSlug}. Drafts stay private until published. Publication time is shown in Vietnam time.</p>
-                    <label className="block text-sm">Update type for history
+                    <label className="block text-sm">Update type
                       <select className="ml-2 border rounded-lg p-2" value={editKind} onChange={e => { setEditKind(e.target.value as 'minor' | 'major'); setEditorDirty(true); }}>
                         <option value="minor">Minor · spelling or layout</option>
                         <option value="major">Major · substantive changes</option>
                       </select>
                     </label>
                   </>}
+                  {editingPost && (editingPost.status === 'published' || editingPost.hasPending) && (
+                    editKind === 'major' ? <div className="space-y-2">
+                      <p className="text-xs">When published, this moves the article to the top of the blog and sets Last updated.</p>
+                      <label className="block text-sm">Update Summary (optional)
+                        <textarea className="mt-1 block w-full rounded-lg border p-3" rows={3} maxLength={600}
+                          placeholder="What changed for readers? Leave blank to remove the previous summary."
+                          value={summary} onChange={e => { setSummary(e.target.value); setEditorDirty(true); }} />
+                      </label>
+                    </div> : <div className="space-y-2 text-xs">
+                      <p>Minor edits keep the public order, original date and previous update summary.</p>
+                      <label><input type="checkbox" checked={linksChanged} onChange={e => { setLinksChanged(e.target.checked); setEditorDirty(true); }} /> Important links or structured data changed · refresh sitemap date only</label>
+                    </div>
+                  )}
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <TextField label="Author name" value={byline} maxLength={120} placeholder="Verified author only"
+                      onChange={e => { setByline(e.target.value); setEditorDirty(true); }} />
+                    <TextField label="Reviewed by" value={reviewer} maxLength={120} placeholder="Only after reviewing this version"
+                      onChange={e => { setReviewer(e.target.value); setEditorDirty(true); }} />
+                  </div>
+                  <p className="text-xs">Only enter verified names. Leave the reviewer blank if this version has not been reviewed. Publishing will clear any previous reviewer.</p>
                   {editingPost?._id && <VersionHistory key={editingPost._id + '-' + editingPost.revisionNo} id={editingPost._id} />}
                   {blogErrors.save && <p role="alert" className="text-sm text-red-700">{blogErrors.save}</p>}
                 </div>
