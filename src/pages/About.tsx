@@ -8,7 +8,7 @@ import { PageHero } from '../components/layout/PageHero';
 import { LazyImage } from '../components/ui/LazyImage';
 import { Reveal, Stagger, staggerItem } from '../components/ui/Reveal';
 import { Container, Section, SectionHeading } from '../components/ui/Section';
-import { CtaBanner } from '../components/sections/CtaBanner';
+import { Button } from '../components/ui/Button';
 
 const values = [
   {
@@ -538,10 +538,23 @@ export function About() {
 
 
 
-      <CtaBanner
-        eyebrow="Come and see"
-        title="We would rather show you than explain"
-        description="Send us your dates and we will tell you honestly whether this is the right trip for you, including when it is not." />
+      <Section tone="canvas">
+        <Container>
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="font-display text-3xl text-ink sm:text-4xl">Who will you travel with?</h2>
+            <p className="mt-5 leading-relaxed text-ink-soft">
+              An Easy Rider drives your motorbike. A guide talks you through the route and the villages along the way.
+              If you want an English-speaking guide throughout the trip, our private motorbike tour includes one.
+              You can also join a small group of up to eight guests.
+            </p>
+            <div className="mt-7 flex flex-wrap justify-center gap-4">
+              <Button to="/journeys/group-tour" variant="gold">Explore our small group tour</Button>
+              <Button to="/journeys/private-tour" variant="primary">See private tours</Button>
+              <Button to="/booking" variant="ghost">Bus and room rates</Button>
+            </div>
+          </div>
+        </Container>
+      </Section>
 
       <AnimatePresence>
         {activePhoto && (
