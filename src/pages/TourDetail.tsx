@@ -257,6 +257,8 @@ export function TourDetail() {
 
   if (!tour) return <NotFound />;
 
+  const isGroup = tour.style === 'Group';
+  const isPrivate = tour.style === 'Private';
   const minPrice = getMinPrice(tour);
   const hasRiding = tour.pricing[0]?.behindEasyrider !== undefined;
   const hasPerPerson = tour.pricing[0]?.perPerson !== undefined;
@@ -270,15 +272,22 @@ export function TourDetail() {
       {/* ── Hero ── */}
       <PageHero
         eyebrow={`${tour.style} tour`}
-        title={tour.name}
-        titleClassName="max-w-5xl sm:whitespace-nowrap sm:text-[3rem] lg:text-[3.6rem]"
-        description={tour.tagline}
+        title={isGroup ? 'Small Group Ha Giang Loop Tour' : isPrivate ? 'Private Ha Giang Loop Tour' : tour.name}
+        titleClassName="max-w-5xl sm:text-[3rem] lg:text-[3.6rem]"
+        description={isGroup
+          ? 'Ride with up to eight guests. Compare the 3-day and 4-day routes, room options and prices below.'
+          : isPrivate ? 'Travel with your own English-speaking guide and a private room each night. Choose a route of two to four days.'
+          : tour.tagline}
         image={tour.image}
         imageAlt={`${tour.name}: ${tour.tagline}`}
       >
-        <span className={cn('inline-block rounded-full px-4 py-1.5 text-[12px] font-semibold uppercase tracking-wide text-white', STYLE_COLOR[tour.style])}>
-          {tour.style} Tour
-        </span>
+        {isGroup || isPrivate ? (
+          <Button to={`/contact?topic=${TOPIC[tour.style]}`} variant="gold">Check availability</Button>
+        ) : (
+          <span className={cn('inline-block rounded-full px-4 py-1.5 text-[12px] font-semibold uppercase tracking-wide text-white', STYLE_COLOR[tour.style])}>
+            {tour.style} Tour
+          </span>
+        )}
       </PageHero>
 
       {/* ── Main content ── */}
@@ -294,7 +303,32 @@ export function TourDetail() {
                 <h2 className="font-display text-[1.75rem] leading-snug text-ink sm:text-[2.25rem]">
                   About this tour
                 </h2>
-                <p className="mt-5 text-[15px] leading-[1.8] text-ink-soft text-left [text-wrap:pretty]">{tour.summary}</p>
+                <p className="mt-5 text-[15px] leading-[1.8] text-ink-soft text-left [text-wrap:pretty]">
+                  {isGroup ? (
+                    <>
+                      Both routes spend the first night in Du Gia and the second in Dong Van.
+                      On the three-day trip you head back to Ha Giang the next day. With a fourth day you can
+                      stay in Yen Minh and visit the weaving village of Lung Tam on the way back. Homestay bunks
+                      are included. A private room upgrade covers one room for the whole tour.
+                    </>
+                  ) : isPrivate ? (
+                    <>
+                      A private tour gives your party its own guide. If an extra photo stop matters more than
+                      a longer lunch, include it in your enquiry along with your return time. We can then check
+                      what fits your route. A private room is included. Select the Easy Rider option if you want a driver.
+                    </>
+                  ) : tour.summary}
+                </p>
+                {isGroup && (
+                  <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">
+                    <Link className="underline underline-offset-4" to="/blog/small-group-ha-giang-loop-tour-how-it-works-what-it-costs-and-who-it-suits">See how a small group travels</Link>
+                    {' or '}
+                    <Link className="underline underline-offset-4" to="/blog/ha-giang-loop-3-days-vs-4-days-which-itinerary-is-right-for-you">compare three and four days</Link>.
+                  </p>
+                )}
+                {isPrivate && (
+                  <Link className="mt-4 inline-block text-ink underline underline-offset-4" to="/blog/private-vs-group-ha-giang-loop-tour-which-gives-better-value">Compare a private tour with a small group</Link>
+                )}
               </Reveal>
 
               {/* Included / Excluded */}
@@ -482,7 +516,7 @@ export function TourDetail() {
                   </li>
                   <li className="flex justify-between gap-4">
                     <span>Group size</span>
-                    <span className="font-medium text-ink">{tour.groupSize}</span>
+                    <span className="font-medium text-ink">{isGroup ? 'Up to 8 guests' : tour.groupSize}</span>
                   </li>
                   <li className="flex justify-between gap-4">
                     <span>Difficulty</span>
