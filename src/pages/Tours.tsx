@@ -5,7 +5,7 @@ import type { Tour } from '../lib/types';
 import { cn } from '../lib/utils';
 import { PageHero } from '../components/layout/PageHero';
 import { TourCard } from '../components/cards/TourCard';
-import { CtaBanner } from '../components/sections/CtaBanner';
+import { Button } from '../components/ui/Button';
 import { Stagger } from '../components/ui/Reveal';
 import { Container, Section } from '../components/ui/Section';
 
@@ -29,14 +29,26 @@ export function Tours() {
     <main id="main" className="w-full bg-canvas">
       <PageHero
         eyebrow="Our journeys"
-        title="Curated ways to cross the northern highlands"
-        description="Every itinerary shares the same expert guides, top tier fleet and dedicated local hospitality. What changes is the pace, the privacy and the vehicles you ride."
+        title="Compare Ha Giang Loop tours"
+        description="Join a group of up to eight guests, take a private motorbike tour or travel by car or Jeep. Open a tour to compare routes, prices and overnight stays."
         image={images.tourClassic}
         imageAlt="A rider on a narrow cliffside road above a river canyon in northern Vietnam" />
 
 
       <Section tone="canvas">
         <Container>
+          <div className="mb-8 grid gap-6 text-sm leading-relaxed text-ink-soft md:grid-cols-2">
+            <div>
+              <h2 className="mb-2 font-display text-2xl text-ink">Compare the same trip</h2>
+              Choose the same number of nights and the same riding option. Check whether the price covers one guest
+              or your whole party. Allow separately for your journey from Hanoi to Ha Giang.
+            </div>
+            <div>
+              <h2 className="mb-2 font-display text-2xl text-ink">How to book</h2>
+              Open your preferred tour and select Book now. Send your start date, number of travellers and room
+              preference. Our team will confirm availability and the total for your group.
+            </div>
+          </div>
           <div
             role="group"
             aria-label="Filter journeys by style"
@@ -78,10 +90,13 @@ export function Tours() {
         </Container>
       </Section>
 
-      <CtaBanner
-        eyebrow="Not quite right?"
-        title="We build private routes from scratch"
-        description="Let us know how much time you have, how far you’d like to travel, and what you’d prefer to skip. We will send you an itinerary." />
+      <Section tone="canvas" className="text-center">
+        <Container>
+          <h2 className="font-display text-3xl text-ink">Have a route in mind?</h2>
+          <p className="mx-auto mb-6 mt-3 max-w-xl text-ink-soft">Tell us where you want to stop and when you need to be back in Ha Giang.</p>
+          <Button to="/contact?topic=book-private-tour" variant="gold">Plan a private tour</Button>
+        </Container>
+      </Section>
 
     </main>);
 
