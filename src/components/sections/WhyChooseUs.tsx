@@ -45,8 +45,8 @@ export function WhyChooseUs() {
           eyebrow="Why travel with us"
           title={
             <>
-              The difference is in what we{" "}
-              <span className="italic text-forest-500">refuse</span> to rush
+              The difference is in the{" "}
+              <span className="italic text-forest-500">moment</span> we give time to.
             </>
           }
           description="At Odyssey, we don't just take you around Ha Giang. We help you discover its people, culture and hidden beauty – with care, authenticity and a sense of adventure."
