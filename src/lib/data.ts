@@ -984,26 +984,41 @@ export const vehicles: Vehicle[] = [
 
 export const features: Feature[] = [
   {
-    id: 'guides',
-    title: 'Guides who grew up here',
+    id: 'safety',
+    title: 'Safety Comes First – Your Safety Is Our Priority',
     description:
-      'Every journey is led by a local guide from the province, trained in first aid and paid a career wage, not a seasonal one.',
-    icon: 'compass'
+      "Your safety is our top priority. We invest in quality safety equipment, including reliable helmets, to help ensure a safer journey. Our Easy Riders are carefully selected based on their experience, skills and professionalism. As local drivers with years of experience, they know Ha Giang's roads, terrain and changing conditions inside out.",
+    icon: 'shield'
   },
   {
-    id: 'small',
-    title: 'Small by design',
+    id: 'local-guides',
+    title: 'Local Guides & Easy Riders – Discover Ha Giang Through Local Eyes',
     description:
-      'Group departures are limited to 8 guests. Small enough to fit around one dinner table and one village courtyard.',
+      "Our guides and Easy Riders are local people who know Ha Giang beyond what you can find in a travel guide. They share their knowledge of local cultures, traditions, history and everyday life, helping you connect with the people and communities that make this region so special.",
     icon: 'users'
   },
   {
-    id: 'stays',
-    title: 'Stays worth arriving to',
+    id: 'experiences',
+    title: 'Unforgettable Experiences – More Than Just a Tour',
     description:
-      'Hand picked homestays and two boutique lodges, each visited by our team every season before it goes on the itinerary.',
-    icon: 'bed'
-  }];
+      'We believe travelling is about more than visiting beautiful places. Rather than offering standard, mass-tourism packages, we focus on genuine interactions and authentic local experiences. From sharing home-cooked meals with local families to discovering traditional villages and enjoying breathtaking adventures, we want every moment of your journey to become a lasting memory.',
+    icon: 'compass'
+  },
+  {
+    id: 'small-groups',
+    title: 'Small Group Tours – More Connection, More Freedom',
+    description:
+      'We keep our groups small and carefully organised to create a more personal and meaningful journey. Smaller groups allow everyone to connect more easily, enjoy greater flexibility and explore at a relaxed pace. With more room to discover and less time feeling like part of a crowd, you can experience the Ha Giang Loop in a much more enjoyable way.',
+    icon: 'users'
+  },
+  {
+    id: 'hidden-gems',
+    title: 'Hidden Gems – Discover Ha Giang Beyond the Usual Routes',
+    description:
+      "Beyond the famous viewpoints and popular tourist stops, Ha Giang has countless hidden places waiting to be discovered. We love taking our guests to lesser-known destinations, quiet mountain roads and authentic local spots that many travellers might otherwise miss. It's our way of helping you experience a more peaceful, untouched and authentic side of Ha Giang.",
+    icon: 'leaf'
+  }
+];
 
 
 export const experienceSteps: ExperienceStep[] = [
