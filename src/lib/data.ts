@@ -1017,9 +1017,9 @@ export const features: Feature[] = [
     description:
       "Beyond the famous viewpoints and popular tourist stops, Ha Giang has countless hidden places waiting to be discovered. We love taking our guests to lesser-known destinations, quiet mountain roads and authentic local spots that many travellers might otherwise miss. It's our way of helping you experience a more peaceful, untouched and authentic side of Ha Giang.",
     icon: 'leaf'
-  }
+  },
   {
-    id: 'Carefully Selected Homestays & Thoughtful Meals',
+    id: 'carefully-selected-homestays',
     title: 'Carefully Selected Homestays & Thoughtful Meals – Comfort, Culture and Local Hospitality',
     description:
       'We carefully select our local homestays to ensure a comfortable and welcoming stay throughout your journey. We work with local families and accommodation providers who share our values of hospitality, cleanliness and genuine local experiences. Every meal is thoughtfully arranged, with attention to quality, variety and our guests dietary needs. From traditional local dishes to warm family-style meals, we want you to enjoy not only the beauty of Ha Giang but also its food, culture and genuine hospitality. The little details matter. We want you to feel welcomed, well cared for and at home, even when you are far away.',
