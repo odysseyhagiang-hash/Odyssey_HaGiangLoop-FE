@@ -200,7 +200,7 @@ export function WhyChooseUs() {
                     <article
                       key={`${feature.id}-${cardIndex}`}
                       data-carousel-card
-                      className="group min-w-0 rounded-[1.5rem] border border-ink/[0.08] bg-canvas p-6 sm:p-8"
+                      className="group min-w-0 self-start rounded-[1.5rem] border border-ink/[0.08] bg-canvas p-4 sm:p-5"
                       style={{
                         flex: `0 0 calc((100% - ${
                           (visibleCount - 1) * 24
@@ -214,15 +214,11 @@ export function WhyChooseUs() {
                         />
                       </span>
 
-                      <p className="mt-5 text-[11px] font-medium uppercase tracking-widest2 text-forest-500">
-                        Why travel with us
-                      </p>
-
                       <h3 className="mt-3 font-display text-xl leading-snug sm:text-2xl">
                         {feature.title}
                       </h3>
 
-                      <p className="mt-4 text-sm leading-relaxed text-ink-soft sm:text-base">
+                      <p className="mt-3 text-[13px] leading-snug text-ink-soft sm:text-sm">
                         {feature.description}
                       </p>
                     </article>
