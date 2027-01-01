@@ -1300,9 +1300,13 @@ To legally ride a motorbike in Vietnam, you must:
 -	Hold a valid 1968 Vienna Convention International Driving Permit (IDP) with the appropriate motorcycle category.
 -	Carry your original national driving licence together with your IDP. Both documents must be valid and correspond to the motorcycle category you intend to ride.
 -	Follow all Vietnamese traffic laws and regulations.
+
 **Safety Assessment**
+
 To help ensure everyone's safety, our team may assess your riding skills before the journey begins. If we feel that you lack the necessary experience or confidence to ride safely, we may recommend switching to our Easy Rider option.
+
 **Our Safety Recommendation**
+
 If you are not an experienced motorbike rider, we strongly recommend choosing an Easy Rider rather than riding yourself.
 The Ha Giang Loop can be challenging and unpredictable, with winding mountain roads, steep sections, changing weather conditions and varying traffic situations. Riding in these conditions requires good motorbike control, confidence and experience.
 At Odyssey, we want you to enjoy the adventure while keeping yourself and others safe. If you are unsure about your riding ability, our Easy Rider service is always a great alternative.
@@ -1318,12 +1322,18 @@ Most of our tour packages include one complimentary night in our shared dormitor
 -	Free Wi-Fi
 -	Secure luggage storage
 -	A friendly and welcoming atmosphere where you can meet fellow travellers from around the world.
+
 If you prefer more privacy, private rooms are also available at an additional cost, depending on your preferred room type.
+
 **Enjoy Good Food Before Your Adventure**
+
 We also have a small kitchen at the hostel where you can enjoy freshly made pizzas, fresh salads and delicious homemade pasta. It's a great place to relax, enjoy a meal and get to know other travellers before starting your journey.
+
 **Start Your Adventure Well-Rested**
+
 After a comfortable night's rest, you can enjoy breakfast at our hostel before meeting your tour guide and Easy Riders. Our team will then give you a briefing and help you get ready for your Ha Giang Loop adventure.
-At Odyssey, we believe a great journey starts with a great place to stay.
+
+*At Odyssey, we believe a great journey starts with a great place to stay.*
 `,
 },
     {
@@ -1343,54 +1353,77 @@ Thank you for your understanding!
   question: 'Where Does the Tour Start and Finish?',
   answer: `All our Ha Giang Loop tours start at Odyssey Hostel in Ha Giang City, with departure scheduled for 9:00 AM.
 Before setting off, here's how your morning will go:
-•	8:00 AM: Enjoy breakfast at Odyssey Hostel.
-•	Before 9:00 AM: Complete check-out, settle your tour payment and prepare your luggage.
-•	9:00 AM: Meet your tour guide and Easy Riders, attend a short tour briefing and begin your Ha Giang Loop adventure.
-What Time Does the Tour End?
-The finishing time depends on your chosen itinerary and travel conditions. Most of our tours return to Ha Giang City between 4:00 PM and 5:00 PM on the final day.
+-	**8:00 AM:** Enjoy breakfast at Odyssey Hostel.
+-	**Before 9:00 AM:** Complete check-out, settle your tour payment and prepare your luggage.
+-	**9:00 AM:** Meet your tour guide and Easy Riders, attend a short tour briefing and begin your Ha Giang Loop adventure.
+
+**What Time Does the Tour End?**
+
+The finishing time depends on your chosen itinerary and travel conditions. Most of our tours return to Ha Giang City between **4:00 PM and 5:00 PM** on the final day.
 We recommend keeping your schedule flexible on the day your tour finishes, especially if you plan to catch a bus or continue travelling to another destination.
 `,
 },
    {
   id: 'how-can-i-get-to-ha-giang',
   question: 'How Can I Get to Ha Giang?',
-  answer: `Getting to Ha Giang is easy! Odyssey can help arrange transportation from several popular destinations in Vietnam, including Hanoi, Cat Ba, Ninh Binh, Sapa, Ha Long Bay and other locations.
+  answer: `Getting to Ha Giang is easy! Odyssey can help arrange transportation from several popular destinations in Vietnam, including **Hanoi, Cat Ba, Ninh Binh, Sapa, Ha Long Bay** and other locations.
+
 We offer different transportation options, including standard sleeper buses and VIP cabin sleeper buses, depending on your departure location and preferences.
+
 Our team will help arrange a suitable bus service and pick-up time based on your travel schedule, making your journey to Ha Giang as convenient and comfortable as possible.
-Need help arranging your bus?
+
+**Need help arranging your bus?**
+
 Simply contact our team and let us know where you are travelling from, your preferred departure date and time. We'll help you find a suitable option to get to Odyssey Hostel before your Ha Giang Loop adventure begins.
 `,
 },
    {
   id: 'how-many-people-will-be-in-my-tour-group',
   question: 'How Many People Will Be in My Tour Group?',
-  answer: `At Odyssey, we believe that smaller groups create a more personal, comfortable and enjoyable travel experience. That's why we carefully manage our group sizes, with around 8–10 guests per group.
+  answer: `At Odyssey, we believe that smaller groups create a more personal, comfortable and enjoyable travel experience. That's why we carefully manage our group sizes, with **around 8–10 guests per group.**
+
 Travelling in a small group allows you to:
-•	More Personal Attention: Receive more attention and support from your tour guide and Easy Riders throughout the journey.
-•	A More Comfortable Riding Experience: Enjoy a better-organised journey with fewer motorbikes travelling together.
-•	Discover Local Villages: Visit local villages and communities without feeling like part of a large tourist group.
-•	Build Genuine Connections: Get to know your fellow travellers more easily and share memorable experiences together.
-•	More Time to Explore: Spend more time enjoying scenic viewpoints, taking photos and discovering special places along the route.
+
+-	**More Personal Attention:** Receive more attention and support from your tour guide and Easy Riders throughout the journey.
+-	**A More Comfortable Riding Experience:** Enjoy a better-organised journey with fewer motorbikes travelling together.
+-	**Discover Local Villages:** Visit local villages and communities without feeling like part of a large tourist group.
+-	**Build Genuine Connections:** Get to know your fellow travellers more easily and share memorable experiences together.
+-	**More Time to Explore:** Spend more time enjoying scenic viewpoints, taking photos and discovering special places along the route.
+
 Our goal is to create an authentic and unforgettable Ha Giang Loop experience, not just another crowded group tour.
-Small groups, meaningful connections and unforgettable adventures – that's the Odyssey way.
+
+**Small groups, meaningful connections and unforgettable adventures – that's the Odyssey way.**
 `,
 },
    {
   id: 'why-choose-odyssey-for-your-ha-giang-loop-adventure',
   question: 'Why Choose Odyssey for Your Ha Giang Loop Adventure?',
   answer: `Join us for an unforgettable journey where adventure meets local culture. At Odyssey, we believe the Ha Giang Loop is about much more than beautiful landscapes. It's about discovering the region, connecting with local people and experiencing the authentic beauty of Northern Vietnam.
-Discover Ha Giang Through Local Eyes
+
+**Discover Ha Giang Through Local Eyes**
+
 Our guides and Easy Riders are local people from Ha Giang. They have extensive riding experience and a deep understanding of the region. Beyond taking you along the mountain roads, they share their knowledge of local traditions, culture and everyday life. You'll have opportunities to meet local families, discover traditional villages and gain insights that you simply won't find in a typical travel guide.
-Small Groups, More Meaningful Experiences
+
+**Small Groups, More Meaningful Experiences**
+
 We keep our tour groups small, usually around 8–10 guests, allowing you to enjoy a more personal and relaxed journey. You'll have more opportunities to connect with fellow travellers, spend time at beautiful viewpoints and explore local communities without feeling like part of a large tourist group.
-Explore Hidden Gems and Less-Traveled Roads
+
+**Explore Hidden Gems and Less-Traveled Roads**
+
 We love taking our guests beyond the usual tourist stops. From quieter mountain roads and lesser-known viewpoints to peaceful villages and hidden local spots, we want you to discover a different side of Ha Giang – one that feels more authentic, peaceful and connected to local life.
-Experienced Team with a Genuine Passion for Hospitality
+
+**Experienced Team with a Genuine Passion for Hospitality**
+
 Our English-speaking guides and local Easy Riders are carefully selected for their experience, knowledge and positive attitude. They are not just drivers or guides; they are your companions throughout the journey, always ready to help, share stories and make you feel welcome.
-An Experience You Can Trust
+
+**An Experience You Can Trust**
+
 We have welcomed travellers from all over the world and are proud of the experiences they have shared with us. Before making your decision, we invite you to read our reviews on TripAdvisor and Google. We believe honest feedback from fellow travellers is one of the best ways to understand what makes travelling with Odyssey special.
-More Than a Tour – A Journey to Remember
+
+**More Than a Tour – A Journey to Remember**
+
 If you're looking for more than just a sightseeing trip, if you want to build meaningful connections, discover local culture and create memories that stay with you long after the journey ends, we believe Odyssey could be the right choice for you.
+
 We look forward to welcoming you to Ha Giang and sharing this incredible journey with you.
 `,
 },
@@ -1398,10 +1431,15 @@ We look forward to welcoming you to Ha Giang and sharing this incredible journey
   id: 'what-is-the-difference-between-the-3days-and-4days-ha-giang-loop-tours',
   question: 'What Is the Difference Between the 3-Day and 4-Day Ha Giang Loop Tours?',
   answer: `Our 3-day Ha Giang Loop tour gives you enough time to explore almost all the major highlights of the Ha Giang Loop. However, the itinerary is relatively packed, meaning you'll have less time to fully enjoy some of the amazing activities, scenic stops and local experiences along the way.
+
 If you have more time, we recommend choosing our 4-day Ha Giang Loop tour. It offers a more relaxed pace, allowing you to spend more time exploring beautiful landscapes, visiting local villages, enjoying hidden gems and experiencing the region without feeling rushed.
-Two Different 4-Day Itinerary Options
+
+**Two Different 4-Day Itinerary Options**
+
 At Odyssey, we currently offer two different itinerary options for our 4-day tours. Each route offers its own unique experiences, destinations and highlights.
+
 We recommend visiting our Tour Itinerary page to discover the differences between the two routes and find the journey that best suits your travel preferences.
+
 Our recommendation: If you have enough time, choose the 4-day tour. Ha Giang is not just about reaching the destinations – it's about enjoying everything along the way.
 `,
 },
@@ -1409,43 +1447,63 @@ Our recommendation: If you have enough time, choose the 4-day tour. Ha Giang is 
   id: 'what-is-the-best-time-to-visit-the-ha-giang-loop',
   question: 'What Is the Best Time to Visit the Ha Giang Loop?',
   answer: `Ha Giang is beautiful throughout the year, and every season offers a different experience. The best time to visit depends on the landscapes, weather and atmosphere you would like to enjoy.
-October to April – Clear Skies and Beautiful Cloud Seasons
+
+**October to April – Clear Skies and Beautiful Cloud Seasons**
+
 This period generally offers some of the clearest skies and spectacular cloud formations, especially in the early mornings. Temperatures can be chilly in the mountains, particularly at higher elevations, so warm clothing is recommended. It's a wonderful time to enjoy dramatic mountain views and beautiful scenery.
-September – Rice Harvest Season
+
+**September – Rice Harvest Season**
+
 September is harvest season in the western part of Ha Giang, when the terraced rice fields turn golden. It's a particularly beautiful time to witness the local farming culture and capture some incredible mountain landscapes.
-June to August – Lush Green Mountains
+
+**June to August – Lush Green Mountains**
+
 During the summer months, the mountains and rice fields become wonderfully green and vibrant. Afternoon rain showers are common, but they also bring fresh air and beautiful scenery. Roads and tourist attractions can be quieter, and accommodation prices may be lower during certain periods.
-Our Recommendation
+
+**Our Recommendation**
+
 There is no single perfect time to visit the Ha Giang Loop. Whether you prefer golden rice terraces, clear mountain views or lush green landscapes, each season has something special to offer.
+
 At Odyssey, we organise tours throughout the year and can help you choose a suitable departure period based on your travel preferences.
-Whichever season you choose, Ha Giang always has something beautiful waiting around the next mountain road.
+
+*Whichever season you choose, Ha Giang always has something beautiful waiting around the next mountain road.*
 `,
 },
   {
   id: 'Should-i-bring-a-towel-on-the-ha-giang-loop-tour',
   question: 'Should I Bring a Towel on the Ha Giang Loop Tour?',
   answer: `All the homestays we stay at during the tour provide complimentary towels, so you don't need to bring one for your overnight stays.
+
 However, during the journey, we may stop at a beautiful waterfall or explore a cave where you can enjoy swimming and connecting with nature.
+
 We therefore recommend bringing a small, quick-drying towel if you'd like to take a swim along the way.
-A little preparation can make your adventure even more enjoyable!
+
+**A little preparation can make your adventure even more enjoyable!**
 `,
 },
   {
   id: 'should-i-bring-my-passport-on-the-ha-giang-loop-tour',
   question: 'Should I Bring My Passport on the Ha Giang Loop Tour?',
   answer: `Yes, we recommend bringing your original passport with you during the tour. You may be asked to present it at certain checkpoints or when checking in at homestays and hotels along the route.
+
 If you prefer not to carry your original passport while riding, we recommend checking with our team in advance to see whether a passport photo or digital copy will be accepted by the accommodation providers and relevant authorities.
-Our recommendation: Keep your passport safe and easily accessible throughout the journey, as it is an important travel document.
+
+**Our recommendation:** Keep your passport safe and easily accessible throughout the journey, as it is an important travel document.
 `,
 },
   {
   id: 'what-kind-of-accommodation-can-i-expect-along-the-ha-giang-loop',
   question: 'What Kind of Accommodation Can I Expect Along the Ha Giang Loop?',
   answer: `Throughout the Ha Giang Loop, we carefully select our accommodation partners to ensure a comfortable and enjoyable stay.
+
 Most of the places we stay are locally owned homestays, designed with traditional local styles that create a warm, cosy and welcoming atmosphere. Some offer beautiful views over lush green valleys and surrounding mountains, allowing you to relax and enjoy the natural beauty of Ha Giang.
+
 We believe that accommodation is also an important part of the journey. Staying at local homestays gives you the opportunity to experience local hospitality and get a closer look at the culture and everyday life of the communities along the route.
-Prefer More Privacy and Comfort?
+
+**Prefer More Privacy and Comfort?**
+
 If you prefer more privacy, you can choose our private-room package, which provides a private room throughout the entire tour.
+
 Whether you choose a shared or private room, we want you to feel comfortable, welcomed and well cared for throughout your Ha Giang adventure.
 `,
 },
@@ -1453,8 +1511,11 @@ Whether you choose a shared or private room, we want you to feel comfortable, we
   id: 'can-i-extend-my-3day-tour-to-4day',
   question: 'Can I Extend My 3-Day Tour to 4 Days?',
   answer: `Yes, absolutely! If you decide that you'd like to spend an extra day exploring Ha Giang, we can help arrange an extension from 3 days to 4 days, subject to availability and itinerary arrangements.
+
 Simply let your tour guide know or contact our office, and our team will help organise the additional day, including accommodation and other necessary arrangements.
-Our advice: If you have the time, an extra day is a wonderful opportunity to explore Ha Giang at a more relaxed pace and discover even more of what this beautiful region has to offer.
+
+**Our advice:** If you have the time, an extra day is a wonderful opportunity to explore Ha Giang at a more relaxed pace and discover even more of what this beautiful region has to offer.
+
 Please note that additional charges may apply for the extended day.
 `,
 },
@@ -1462,8 +1523,11 @@ Please note that additional charges may apply for the extended day.
   id: 'do-you-cater-for-vegetarian-vegan-and-special-dietary-requirements',
   question: 'Do You Cater for Vegetarian, Vegan and Special Dietary Requirements?',
   answer: `Yes. We can provide vegetarian and vegan meals throughout the tour, and we can also arrange meals for guests with food allergies or other dietary requirements.
+
 If you are vegetarian, vegan, or allergic to any ingredients, please let us know when booking your tour. Our local partners will do their best to prepare delicious meals using fresh, locally sourced ingredients.
+
 Please note that food options may be more limited in some remote areas of Ha Giang. To help us make the necessary arrangements, we strongly recommend informing us of any dietary requirements or food allergies in advance.
+
 At Odyssey, we want every guest to enjoy their meals comfortably and safely throughout the journey.
 `,
 },
@@ -1471,8 +1535,11 @@ At Odyssey, we want every guest to enjoy their meals comfortably and safely thro
   id: 'what-happens-if-we-encounter-bad-weather-during-the-tour',
   question: 'What Happens If We Encounter Bad Weather During the Tour?',
   answer: `Weather in Ha Giang can be unpredictable and may change quickly, so being well-prepared is essential when travelling through the mountains.
-Your safety is always our top priority. Our experienced drivers closely monitor weather conditions throughout the journey and remain alert to any changes. If the weather becomes unsafe for riding, we will reassess the situation and may adjust, postpone or stop the journey until conditions improve.
+
+**Your safety is always our top priority.** Our experienced drivers closely monitor weather conditions throughout the journey and remain alert to any changes. If the weather becomes unsafe for riding, we will reassess the situation and may adjust, postpone or stop the journey until conditions improve.
+
 Depending on the circumstances, our team will make alternative arrangements or adapt the itinerary to choose the safest possible option for both our guests and drivers.
+
 We want you to enjoy a memorable Ha Giang adventure, but never at the expense of safety. With experienced local drivers and a team ready to respond to changing conditions, we will always do our best to make responsible decisions and keep everyone safe.
 `,
 },
@@ -1480,7 +1547,9 @@ We want you to enjoy a memorable Ha Giang adventure, but never at the expense of
   id: 'how-much-should-i-tip-my-easy-rider',
   question: 'How Much Should I Tip My Easy Rider?',
   answer: `Tipping is entirely optional. It is simply a way to say thank you to your Easy Rider if you have enjoyed the journey and appreciated their service.
-As a general guideline, we suggest a tip of 500,000–1,000,000 VND per Easy Rider for the entire tour.
+
+As a general guideline, we suggest a tip of **500,000–1,000,000 VND per Easy Rider** for the entire tour.
+
 Of course, if your Easy Rider has made your experience particularly special, you are welcome to give more. The amount is entirely up to you and should reflect your appreciation and satisfaction with the service.
 `,
 },
@@ -1488,30 +1557,37 @@ Of course, if your Easy Rider has made your experience particularly special, you
   id: 'what-kind-of-food-will-we-eat-during-the-tour',
   question: 'What Kind of Food Will We Eat During the Tour?',
   answer: `Throughout the journey, you will have the opportunity to enjoy a variety of traditional Vietnamese dishes and local specialities.
+
 Typical meals may include:
-•	Rice and noodles
-•	Fresh seasonal vegetables
-•	Pork, chicken, beef and fish
-•	Tofu and eggs
-•	Traditional soups
-•	Fresh seasonal fruits
+-	Rice and noodles
+-	Fresh seasonal vegetables
+-	Pork, chicken, beef and fish
+-	Tofu and eggs
+-	Traditional soups
+-	Fresh seasonal fruits
+
 Meals are freshly prepared using local ingredients and are usually served family-style, allowing everyone to share different dishes and enjoy the local food culture together.
+
 We want you to experience not only the beautiful scenery of Ha Giang but also the flavours of its local cuisine.
 `,
 },
     {
   id: 'is-there-a-weight-limit-for-the-tour',
   question: 'Is There a Weight Limit for the Tour?',
-  answer: `For safety and comfort, the recommended maximum combined weight of each passenger and their luggage is 100 kg.
+  answer: `For safety and comfort, the recommended maximum combined weight of each passenger and their luggage is **100 kg.**
+
 If your combined weight exceeds 100 kg, please let us know when booking your tour. We can discuss upgrading to a larger motorbike that is more suitable for carrying the additional load and helps ensure a safer journey for both you and your Easy Rider.
+
 Please note that an additional surcharge will apply for the motorbike upgrade. We recommend informing us in advance so we can make the necessary arrangements before departure.
 `,
 },
     {
   id: 'can-i-store-my-luggage-during-the-tour',
   question: 'Can I Store My Luggage During the Tour?',
-  answer: `Yes. We offer free luggage storage at our hostel while you are on the Ha Giang Loop. You can leave your luggage with us and collect it when you return from the tour.
+  answer: `Yes. We offer **free luggage storage** at our hostel while you are on the Ha Giang Loop. You can leave your luggage with us and collect it when you return from the tour.
+
 We take care to keep your belongings safe. However, for particularly valuable items such as cash, laptops or other expensive electronic devices, we recommend keeping them with you or handing them directly to our reception team for safekeeping.
+
 Please let our reception staff know if you have any special storage requirements.
 `,
 },
