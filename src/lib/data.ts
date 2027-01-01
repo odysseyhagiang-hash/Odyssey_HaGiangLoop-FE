@@ -1391,7 +1391,6 @@ If you're looking for more than just a sightseeing trip, if you want to build me
 We look forward to welcoming you to Ha Giang and sharing this incredible journey with you.
 `,
 },
-  },
    {
   id: 'what-is-an-easy-rider-on-the-ha-giang-loop',
   question: 'Where Does the Tour Start and Finish?',
