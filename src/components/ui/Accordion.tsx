@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ReactMarkdown from 'react-markdown';
 import { AnimatePresence, motion } from 'framer-motion';
 import { PlusIcon } from 'lucide-react';
 import { cn } from '../../lib/utils';
@@ -15,35 +16,51 @@ interface AccordionProps {
   defaultOpenId?: string;
 }
 
-const BULLET = /^\s*[•*-]\s+/;
-
-/**
- * Renders an answer: blank lines split paragraphs, and lines starting with
- * "•" (or "-" / "*") become a real bulleted list with hanging indent.
- */
 function AnswerBody({ text }: { text: string }) {
-  const blocks = text.split(/\n\s*\n/);
   return (
-    <div className="max-w-2xl space-y-3 pb-7 pr-10 text-[15px] leading-relaxed text-ink-soft">
-      {blocks.map((block, b) => {
-        const lines = block.split('\n').filter((l) => l.trim());
-        const groups: { list: boolean; lines: string[] }[] = [];
-        for (const line of lines) {
-          const list = BULLET.test(line);
-          const last = groups[groups.length - 1];
-          if (last && last.list === list) last.lines.push(line);
-          else groups.push({ list, lines: [line] });
-        }
-        return groups.map((g, i) =>
-          g.list ?
-            <ul key={`${b}-${i}`} className="list-disc space-y-1.5 pl-5 marker:text-forest-500">
-              {g.lines.map((l) => <li key={l}>{l.replace(BULLET, '')}</li>)}
-            </ul> :
-            <p key={`${b}-${i}`} className="whitespace-pre-line">{g.lines.join('\n')}</p>
-        );
-      })}
-    </div>);
+    <div className="max-w-2xl pb-7 pr-10 text-[15px] leading-relaxed text-ink-soft">
+      <ReactMarkdown
+        skipHtml
+        components={{
+          p: ({ children }) => (
+            <p className="mb-3 whitespace-pre-line">{children}</p>
+          ),
 
+          strong: ({ children }) => (
+            <strong className="font-semibold text-ink">{children}</strong>
+          ),
+
+          em: ({ children }) => (
+            <em className="italic">{children}</em>
+          ),
+
+          h2: ({ children }) => (
+            <h2 className="mb-3 mt-6 font-display text-xl text-ink">
+              {children}
+            </h2>
+          ),
+
+          h3: ({ children }) => (
+            <h3 className="mb-2 mt-5 font-display text-lg text-ink">
+              {children}
+            </h3>
+          ),
+
+          ul: ({ children }) => (
+            <ul className="mb-3 list-disc space-y-1.5 pl-5">
+              {children}
+            </ul>
+          ),
+
+          li: ({ children }) => (
+            <li className="pl-1">{children}</li>
+          ),
+        }}
+      >
+        {text}
+      </ReactMarkdown>
+    </div>
+  );
 }
 
 export function Accordion({ items, className, defaultOpenId }: AccordionProps) {
