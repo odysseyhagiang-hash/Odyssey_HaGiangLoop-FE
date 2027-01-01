@@ -1456,9 +1456,60 @@ Please note that additional charges may apply for the extended day.
 `,
 },
   {
-  id: 'what-is-an-easy-rider-on-the-ha-giang-loop',
-  question: 'Where Does the Tour Start and Finish?',
-  answer: `
+  id: 'do-you-cater-for-vegetarian-vegan-and-special-dietary-requirements',
+  question: 'Do You Cater for Vegetarian, Vegan and Special Dietary Requirements?',
+  answer: `Yes. We can provide vegetarian and vegan meals throughout the tour, and we can also arrange meals for guests with food allergies or other dietary requirements.
+If you are vegetarian, vegan, or allergic to any ingredients, please let us know when booking your tour. Our local partners will do their best to prepare delicious meals using fresh, locally sourced ingredients.
+Please note that food options may be more limited in some remote areas of Ha Giang. To help us make the necessary arrangements, we strongly recommend informing us of any dietary requirements or food allergies in advance.
+At Odyssey, we want every guest to enjoy their meals comfortably and safely throughout the journey.
+`,
+},
+  {
+  id: 'what-happens-if-we-encounter-bad-weather-during-the-tour',
+  question: 'What Happens If We Encounter Bad Weather During the Tour?',
+  answer: `Weather in Ha Giang can be unpredictable and may change quickly, so being well-prepared is essential when travelling through the mountains.
+Your safety is always our top priority. Our experienced drivers closely monitor weather conditions throughout the journey and remain alert to any changes. If the weather becomes unsafe for riding, we will reassess the situation and may adjust, postpone or stop the journey until conditions improve.
+Depending on the circumstances, our team will make alternative arrangements or adapt the itinerary to choose the safest possible option for both our guests and drivers.
+We want you to enjoy a memorable Ha Giang adventure, but never at the expense of safety. With experienced local drivers and a team ready to respond to changing conditions, we will always do our best to make responsible decisions and keep everyone safe.
+`,
+},
+    {
+  id: 'how-much-should-i-tip-my-easy-rider',
+  question: 'How Much Should I Tip My Easy Rider?',
+  answer: `Tipping is entirely optional. It is simply a way to say thank you to your Easy Rider if you have enjoyed the journey and appreciated their service.
+As a general guideline, we suggest a tip of 500,000–1,000,000 VND per Easy Rider for the entire tour.
+Of course, if your Easy Rider has made your experience particularly special, you are welcome to give more. The amount is entirely up to you and should reflect your appreciation and satisfaction with the service.
+`,
+},
+    {
+  id: 'what-kind-of-food-will-we-eat-during-the-tour',
+  question: 'What Kind of Food Will We Eat During the Tour?',
+  answer: `Throughout the journey, you will have the opportunity to enjoy a variety of traditional Vietnamese dishes and local specialities.
+Typical meals may include:
+•	Rice and noodles
+•	Fresh seasonal vegetables
+•	Pork, chicken, beef and fish
+•	Tofu and eggs
+•	Traditional soups
+•	Fresh seasonal fruits
+Meals are freshly prepared using local ingredients and are usually served family-style, allowing everyone to share different dishes and enjoy the local food culture together.
+We want you to experience not only the beautiful scenery of Ha Giang but also the flavours of its local cuisine.
+`,
+},
+    {
+  id: 'is-there-a-weight-limit-for-the-tour',
+  question: 'Is There a Weight Limit for the Tour?',
+  answer: `For safety and comfort, the recommended maximum combined weight of each passenger and their luggage is 100 kg.
+If your combined weight exceeds 100 kg, please let us know when booking your tour. We can discuss upgrading to a larger motorbike that is more suitable for carrying the additional load and helps ensure a safer journey for both you and your Easy Rider.
+Please note that an additional surcharge will apply for the motorbike upgrade. We recommend informing us in advance so we can make the necessary arrangements before departure.
+`,
+},
+    {
+  id: 'can-i-store-my-luggage-during-the-tour',
+  question: 'Can I Store My Luggage During the Tour?',
+  answer: `Yes. We offer free luggage storage at our hostel while you are on the Ha Giang Loop. You can leave your luggage with us and collect it when you return from the tour.
+We take care to keep your belongings safe. However, for particularly valuable items such as cash, laptops or other expensive electronic devices, we recommend keeping them with you or handing them directly to our reception team for safekeeping.
+Please let our reception staff know if you have any special storage requirements.
 `,
 },
 ];
