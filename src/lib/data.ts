@@ -1277,7 +1277,9 @@ export const faqs: FaqItem[] = [
   id: 'ha-giang-loop-safe',
   question: 'Is the Ha Giang Loop Safe?',
   answer: `Mountain adventures can sometimes be unpredictable, and like any outdoor adventure, riding the Ha Giang Loop comes with certain risks. However, your safety is always our top priority.
+
 At Odyssey, we take safety seriously. Our experienced local Easy Riders know the roads, terrain and mountain conditions very well. We invest in quality motorbikes and reliable safety equipment, including good-quality helmets. Throughout the journey, our team is also available to provide assistance and support whenever you need it.
+
 While no adventure can be completely risk-free, we do everything we can to make your journey as safe, comfortable and enjoyable as possible.
 `,
 },
@@ -1285,6 +1287,7 @@ While no adventure can be completely risk-free, we do everything we can to make 
   id: 'what-is-an-easy-rider-on-the-ha-giang-loop',
   question: 'What Is an Easy Rider on the Ha Giang Loop?',
   answer: `An Easy Rider is an experienced local motorbike driver who takes you on a journey around the Ha Giang Loop while you sit comfortably on the back of the motorbike. This allows you to enjoy the breathtaking mountain scenery, take photos and experience the journey without having to ride yourself.
+
 At Odyssey, all our Easy Riders are carefully selected, hold the required driving licences and have extensive experience riding in Ha Giang. They know the local roads, mountain routes and surrounding areas very well. Beyond being your drivers, they are also local companions who can share their knowledge of the region, culture and daily life along the way.
 `,
 },
@@ -1293,13 +1296,13 @@ At Odyssey, all our Easy Riders are carefully selected, hold the required drivin
   question: 'Can I Ride a Motorbike Myself on the Ha Giang Loop?',
   answer: `Yes! You can join our self-drive tour if you have sufficient motorbike riding experience and hold a valid International Driving Permit (IDP) that is recognised in Vietnam.
 To legally ride a motorbike in Vietnam, you must:
-•	Have sufficient experience riding a motorbike.
-•	Hold a valid 1968 Vienna Convention International Driving Permit (IDP) with the appropriate motorcycle category.
-•	Carry your original national driving licence together with your IDP. Both documents must be valid and correspond to the motorcycle category you intend to ride.
-•	Follow all Vietnamese traffic laws and regulations.
-Safety Assessment
+-	Have sufficient experience riding a motorbike.
+-	Hold a valid 1968 Vienna Convention International Driving Permit (IDP) with the appropriate motorcycle category.
+-	Carry your original national driving licence together with your IDP. Both documents must be valid and correspond to the motorcycle category you intend to ride.
+-	Follow all Vietnamese traffic laws and regulations.
+**Safety Assessment**
 To help ensure everyone's safety, our team may assess your riding skills before the journey begins. If we feel that you lack the necessary experience or confidence to ride safely, we may recommend switching to our Easy Rider option.
-Our Safety Recommendation
+**Our Safety Recommendation**
 If you are not an experienced motorbike rider, we strongly recommend choosing an Easy Rider rather than riding yourself.
 The Ha Giang Loop can be challenging and unpredictable, with winding mountain roads, steep sections, changing weather conditions and varying traffic situations. Riding in these conditions requires good motorbike control, confidence and experience.
 At Odyssey, we want you to enjoy the adventure while keeping yourself and others safe. If you are unsure about your riding ability, our Easy Rider service is always a great alternative.
@@ -1308,17 +1311,17 @@ At Odyssey, we want you to enjoy the adventure while keeping yourself and others
     {
   id: 'where-will-i-stay-after-arriving-in-ha-giang',
   question: 'Where Will I Stay After Arriving in Ha Giang?',
-  answer: `If you arrive in Ha Giang one day before your tour or late at night before departure, you will stay at Odyssey Hostel, where we provide a comfortable and welcoming place to rest before your adventure begins.
+  answer: `If you arrive in Ha Giang one day before your tour or late at night before departure, you will stay at **Odyssey Hostel**, where we provide a comfortable and welcoming place to rest before your adventure begins.
 Most of our tour packages include one complimentary night in our shared dormitory. Our hostel offers clean and comfortable facilities, including:
-•	Hot showers
-•	Swimming pool
-•	Free Wi-Fi
-•	Secure luggage storage
-•	A friendly and welcoming atmosphere where you can meet fellow travellers from around the world.
+-	Hot showers
+-	Swimming pool
+-	Free Wi-Fi
+-	Secure luggage storage
+-	A friendly and welcoming atmosphere where you can meet fellow travellers from around the world.
 If you prefer more privacy, private rooms are also available at an additional cost, depending on your preferred room type.
-Enjoy Good Food Before Your Adventure
+**Enjoy Good Food Before Your Adventure**
 We also have a small kitchen at the hostel where you can enjoy freshly made pizzas, fresh salads and delicious homemade pasta. It's a great place to relax, enjoy a meal and get to know other travellers before starting your journey.
-Start Your Adventure Well-Rested
+**Start Your Adventure Well-Rested**
 After a comfortable night's rest, you can enjoy breakfast at our hostel before meeting your tour guide and Easy Riders. Our team will then give you a briefing and help you get ready for your Ha Giang Loop adventure.
 At Odyssey, we believe a great journey starts with a great place to stay.
 `,
