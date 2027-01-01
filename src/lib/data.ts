@@ -1392,9 +1392,73 @@ We look forward to welcoming you to Ha Giang and sharing this incredible journey
 `,
 },
    {
+  id: 'what-is-the-difference-between-the-3days-and-4days-ha-giang-loop-tours',
+  question: 'What Is the Difference Between the 3-Day and 4-Day Ha Giang Loop Tours?',
+  answer: `Our 3-day Ha Giang Loop tour gives you enough time to explore almost all the major highlights of the Ha Giang Loop. However, the itinerary is relatively packed, meaning you'll have less time to fully enjoy some of the amazing activities, scenic stops and local experiences along the way.
+If you have more time, we recommend choosing our 4-day Ha Giang Loop tour. It offers a more relaxed pace, allowing you to spend more time exploring beautiful landscapes, visiting local villages, enjoying hidden gems and experiencing the region without feeling rushed.
+Two Different 4-Day Itinerary Options
+At Odyssey, we currently offer two different itinerary options for our 4-day tours. Each route offers its own unique experiences, destinations and highlights.
+We recommend visiting our Tour Itinerary page to discover the differences between the two routes and find the journey that best suits your travel preferences.
+Our recommendation: If you have enough time, choose the 4-day tour. Ha Giang is not just about reaching the destinations – it's about enjoying everything along the way.
+`,
+},
+   {
+  id: 'what-is-the-best-time-to-visit-the-ha-giang-loop',
+  question: 'What Is the Best Time to Visit the Ha Giang Loop?',
+  answer: `Ha Giang is beautiful throughout the year, and every season offers a different experience. The best time to visit depends on the landscapes, weather and atmosphere you would like to enjoy.
+October to April – Clear Skies and Beautiful Cloud Seasons
+This period generally offers some of the clearest skies and spectacular cloud formations, especially in the early mornings. Temperatures can be chilly in the mountains, particularly at higher elevations, so warm clothing is recommended. It's a wonderful time to enjoy dramatic mountain views and beautiful scenery.
+September – Rice Harvest Season
+September is harvest season in the western part of Ha Giang, when the terraced rice fields turn golden. It's a particularly beautiful time to witness the local farming culture and capture some incredible mountain landscapes.
+June to August – Lush Green Mountains
+During the summer months, the mountains and rice fields become wonderfully green and vibrant. Afternoon rain showers are common, but they also bring fresh air and beautiful scenery. Roads and tourist attractions can be quieter, and accommodation prices may be lower during certain periods.
+Our Recommendation
+There is no single perfect time to visit the Ha Giang Loop. Whether you prefer golden rice terraces, clear mountain views or lush green landscapes, each season has something special to offer.
+At Odyssey, we organise tours throughout the year and can help you choose a suitable departure period based on your travel preferences.
+Whichever season you choose, Ha Giang always has something beautiful waiting around the next mountain road.
+`,
+},
+  {
+  id: 'Should-i-bring-a-towel-on-the-ha-giang-loop-tour',
+  question: 'Should I Bring a Towel on the Ha Giang Loop Tour?',
+  answer: `All the homestays we stay at during the tour provide complimentary towels, so you don't need to bring one for your overnight stays.
+However, during the journey, we may stop at a beautiful waterfall or explore a cave where you can enjoy swimming and connecting with nature.
+We therefore recommend bringing a small, quick-drying towel if you'd like to take a swim along the way.
+A little preparation can make your adventure even more enjoyable!
+`,
+},
+  {
+  id: 'should-i-bring-my-passport-on-the-ha-giang-loop-tour',
+  question: 'Should I Bring My Passport on the Ha Giang Loop Tour?',
+  answer: `Yes, we recommend bringing your original passport with you during the tour. You may be asked to present it at certain checkpoints or when checking in at homestays and hotels along the route.
+If you prefer not to carry your original passport while riding, we recommend checking with our team in advance to see whether a passport photo or digital copy will be accepted by the accommodation providers and relevant authorities.
+Our recommendation: Keep your passport safe and easily accessible throughout the journey, as it is an important travel document.
+`,
+},
+  {
+  id: 'what-kind-of-accommodation-can-i-expect-along-the-ha-giang-loop',
+  question: 'What Kind of Accommodation Can I Expect Along the Ha Giang Loop?',
+  answer: `Throughout the Ha Giang Loop, we carefully select our accommodation partners to ensure a comfortable and enjoyable stay.
+Most of the places we stay are locally owned homestays, designed with traditional local styles that create a warm, cosy and welcoming atmosphere. Some offer beautiful views over lush green valleys and surrounding mountains, allowing you to relax and enjoy the natural beauty of Ha Giang.
+We believe that accommodation is also an important part of the journey. Staying at local homestays gives you the opportunity to experience local hospitality and get a closer look at the culture and everyday life of the communities along the route.
+Prefer More Privacy and Comfort?
+If you prefer more privacy, you can choose our private-room package, which provides a private room throughout the entire tour.
+Whether you choose a shared or private room, we want you to feel comfortable, welcomed and well cared for throughout your Ha Giang adventure.
+`,
+},
+  {
+  id: 'can-i-extend-my-3day-tour-to-4day',
+  question: 'Can I Extend My 3-Day Tour to 4 Days?',
+  answer: `Yes, absolutely! If you decide that you'd like to spend an extra day exploring Ha Giang, we can help arrange an extension from 3 days to 4 days, subject to availability and itinerary arrangements.
+Simply let your tour guide know or contact our office, and our team will help organise the additional day, including accommodation and other necessary arrangements.
+Our advice: If you have the time, an extra day is a wonderful opportunity to explore Ha Giang at a more relaxed pace and discover even more of what this beautiful region has to offer.
+Please note that additional charges may apply for the extended day.
+`,
+},
+  {
   id: 'what-is-an-easy-rider-on-the-ha-giang-loop',
   question: 'Where Does the Tour Start and Finish?',
-  answer: `here
+  answer: `
 `,
 },
 ];
